@@ -1,0 +1,19 @@
+dataset:
+  processed_root: data/processed_v2
+
+preprocessing:
+  feature_type: enriched_mel
+  max_duration_sec: 10.0
+  max_frames: 1000
+
+model:
+  input_channels: 163
+  regression_head:
+    use_bigru_head: true
+    bigru_hidden_dim: 64
+    bigru_layers: 2
+
+training:
+  supervised:
+    loss_fn: ccc_mse
+    ccc_weight: 0.5

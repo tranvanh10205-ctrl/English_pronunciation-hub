@@ -1,0 +1,28 @@
+model:
+  family: ts_tcc_speech
+  input_channels: 80
+  encoder:
+    channels: [64, 128, 128]
+    kernel_size: 8
+    stride: 2
+    dropout: 0.25
+  temporal_contrasting:
+    hidden_dim: 100
+    timesteps: 8
+    transformer_depth: 4
+    transformer_heads: 4
+    transformer_mlp_dim: 64
+    dropout: 0.1
+  contextual_contrasting:
+    temperature: 0.2
+    use_cosine_similarity: true
+    projection_norm: layernorm
+  loss_weights:
+    lambda_tc: 1.0
+    lambda_cc: 0.7
+  regression_head:
+    pooling: masked_attention
+    hidden_dim: 128
+    dropout: 0.25
+    num_targets: 4
+    target_names: [accuracy, fluency, completeness, prosodic]

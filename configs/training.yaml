@@ -1,0 +1,37 @@
+training:
+  seed: 42
+  deterministic: true
+  device: cuda
+  require_cuda: true
+  num_workers: 2
+  pin_memory: true
+  batch_size: 32
+  grad_accum_steps: 2
+  use_amp: false
+  grad_clip_norm: 1.0
+  pretrain:
+    epochs: 30
+    lr: 3.0e-4
+    weight_decay: 3.0e-4
+    betas: [0.9, 0.99]
+    augmentations:
+      weak_noise_std: 0.02
+      weak_gain_db: 1.5
+      strong_freq_mask_param: 12
+      strong_time_mask_param: 40
+      strong_num_masks: 2
+      strong_max_segments: 6
+      strong_noise_std: 0.05
+  supervised:
+    epochs: 40
+    lr: 3.0e-4
+    weight_decay: 3.0e-4
+    betas: [0.9, 0.99]
+    loss_fn: smooth_l1
+    smooth_l1_beta: 0.5
+    early_stopping_patience: 10
+    scheduler:
+      type: reduce_lr_on_plateau
+      factor: 0.5
+      patience: 4
+      min_lr: 1.0e-6

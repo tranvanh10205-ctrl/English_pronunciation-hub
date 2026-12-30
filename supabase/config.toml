@@ -1,0 +1,22 @@
+# Supabase CLI configuration for English Pronunciation Assessment (v2.0)
+# Hosted project ref: qleqrdktmippjnkpivrh
+project_id = "qleqrdktmippjnkpivrh"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[storage]
+enabled = true
+file_size_limit = "10MiB"
+
+[auth]
+enabled = true
+enable_signup = true

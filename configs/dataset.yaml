@@ -1,0 +1,21 @@
+dataset:
+  name: speechocean762
+  raw_root: data/speechocean762
+  processed_root: data/processed
+  splits_root: data/splits
+  metadata_root: data/metadata
+  cache_root: data/cache
+  primary_targets:
+    - accuracy
+    - fluency
+    - completeness
+    - prosodic
+  metadata_targets:
+    - total
+  score_min: 0.0
+  score_max: 10.0
+  split_policy:
+    use_official_train_test: true
+    speaker_disjoint_validation: true
+    val_speaker_fraction: 0.2
+    seed: 42

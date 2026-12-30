@@ -1,0 +1,144 @@
+name: CD — Model Gate, Docker Build, HF Space Deploy & Smoke Test
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  model-quality-gate:
+    name: Model Quality Gate (Phase 4 v2 SOTA)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Phase 4 v2 model metrics & completeness gap pass release gate
+        run: |
+          python3 scripts/verify_model_gate.py \
+            --comparison-json experiments/results/phase4_v2_comparison.json \
+            --run-name stage2_w2v2_tstcc_rnc_v2 \
+            --vn-report experiments/results/phase4_v2_completeness_separation.json
+
+  build-and-push-api:
+    name: Build & Push AI Backend Image (GHCR)
+    needs: model-quality-gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and push FastAPI Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deployment/Dockerfile
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository }}-api:latest
+            ghcr.io/${{ github.repository }}-api:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy-hf-space:
+    name: Deploy AI Backend to Hugging Face Spaces
+    needs: model-quality-gate
+    runs-on: ubuntu-latest
+    if: ${{ secrets.HF_TOKEN != '' && secrets.HF_SPACE_ID != '' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install huggingface_hub CLI
+        run: pip install --no-cache-dir "huggingface_hub[cli]>=0.28.0"
+
+      - name: Upload Docker bundle to Hugging Face Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE_ID: ${{ secrets.HF_SPACE_ID }}
+        run: python3 scripts/deploy_hf_space.py --space-id "$HF_SPACE_ID"
+
+  deploy-and-smoke-test:
+    name: Trigger Deploy Webhook & Post-Deploy Smoke Test
+    needs: [build-and-push-api]
+    runs-on: ubuntu-latest
+    if: ${{ secrets.AI_API_BASE_URL != '' }}
+    steps:
+      - name: Trigger remote host deploy webhook (if configured)
+        if: ${{ secrets.AI_DEPLOY_WEBHOOK_URL != '' }}
+        env:
+          WEBHOOK_URL: ${{ secrets.AI_DEPLOY_WEBHOOK_URL }}
+        run: |
+          curl -fsSL -X POST "$WEBHOOK_URL"
+          sleep 15
+
+      - name: Run Post-Deploy Smoke Test (/api/health + /api/predict)
+        env:
+          AI_API_BASE_URL: ${{ secrets.AI_API_BASE_URL }}
+          AI_API_SECRET: ${{ secrets.AI_API_SECRET }}
+        run: |
+          python3 - <<'PY'
+          import io, json, math, os, struct, urllib.request, uuid, wave
+
+          base = os.environ["AI_API_BASE_URL"].rstrip("/")
+          api_key = os.environ.get("AI_API_SECRET", "").strip()
+
+          with urllib.request.urlopen(f"{base}/api/health", timeout=25) as resp:
+              assert resp.status == 200, f"/api/health returned {resp.status}"
+              health = json.loads(resp.read().decode("utf-8"))
+              assert health.get("status") == "ok", f"Unhealthy response: {health}"
+              print("Health check OK:", health.get("default_model_run"))
+
+          sr = 16000
+          n_samples = int(sr * 1.2)
+          buf = io.BytesIO()
+          with wave.open(buf, "wb") as wf:
+              wf.setnchannels(1)
+              wf.setsampwidth(2)
+              wf.setframerate(sr)
+              frames = bytearray()
+              for i in range(n_samples):
+                  sample = int(12000 * math.sin(2.0 * math.pi * 220.0 * i / sr))
+                  frames.extend(struct.pack("<h", sample))
+              wf.writeframes(bytes(frames))
+          wav_bytes = buf.getvalue()
+
+          boundary = f"----AgySmoke{uuid.uuid4().hex}"
+          body = (
+              f"--{boundary}\r\n"
+              f'Content-Disposition: form-data; name="file"; filename="smoke.wav"\r\n'
+              f"Content-Type: audio/wav\r\n\r\n"
+          ).encode("utf-8") + wav_bytes + f"\r\n--{boundary}--\r\n".encode("utf-8")
+
+          headers = {"Content-Type": f"multipart/form-data; boundary={boundary}"}
+          if api_key:
+              headers["X-API-Key"] = api_key
+
+          req = urllib.request.Request(f"{base}/api/predict", data=body, headers=headers, method="POST")
+          with urllib.request.urlopen(req, timeout=90) as resp:
+              assert resp.status == 200, f"/api/predict returned {resp.status}"
+              data = json.loads(resp.read().decode("utf-8"))
+              for k in ("accuracy", "fluency", "completeness", "prosodic"):
+                  assert k in data["scores"], f"Missing score: {k}"
+              print("Smoke test /api/predict OK:", data["scores"])
+          PY

@@ -1,0 +1,6 @@
+{
+  "evaluated_pairs": 200,
+  "mean_pred_completeness_full": 9.8295,
+  "mean_pred_completeness_incomplete": 5.6859,
+  "completeness_gap": 4.1436
+}

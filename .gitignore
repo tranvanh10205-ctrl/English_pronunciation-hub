@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments & env secrets
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+!web/.env.example
+info.docx
+
+# Frontend (Next.js / Node)
+web/node_modules/
+web/.next/
+web/out/
+*.tsbuildinfo
+
+# Caches & IDE
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.vscode/
+.idea/
+
+# Academic / local Office reports (keep locally on disk, do not bloat deploy repo)
+*.docx
+*.pptx
+*.pdf
+references/TS-TCC/upstream/
+
+# Processed data, raw audio datasets, caches, checkpoints, large logs (keep production weights & metadata)
+data/speechocean762/
+data/processed/
+data/processed_v2/
+data/processed_stage2/
+data/processed_phase4_vn/
+data/cache/
+data/splits/
+data/metadata/*
+!data/metadata/*.json
+experiments/checkpoints/*
+!experiments/checkpoints/stage2_w2v2_tstcc_rnc_v2/
+experiments/checkpoints/stage2_w2v2_tstcc_rnc_v2/*
+!experiments/checkpoints/stage2_w2v2_tstcc_rnc_v2/ckp_best.pt
+!experiments/checkpoints/stage2_w2v2_tstcc_rnc_v2/run_config.json
+!experiments/checkpoints/stage1_supervised_bigru_cccmse/
+experiments/checkpoints/stage1_supervised_bigru_cccmse/*
+!experiments/checkpoints/stage1_supervised_bigru_cccmse/ckp_best.pt
+!experiments/checkpoints/stage1_supervised_bigru_cccmse/run_config.json
+experiments/logs/
+!experiments/results/dataset_report/

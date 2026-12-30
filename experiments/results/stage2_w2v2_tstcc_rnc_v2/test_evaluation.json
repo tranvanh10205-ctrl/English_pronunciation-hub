@@ -1,0 +1,134 @@
+{
+  "run_name": "stage2_w2v2_tstcc_rnc_v2",
+  "checkpoint_path": "D:\\C\u0110\\experiments\\checkpoints\\stage2_w2v2_tstcc_rnc_v2\\ckp_best.pt",
+  "checkpoint_epoch": 13,
+  "num_utterances": 2500,
+  "utterance_level": {
+    "per_target": {
+      "accuracy": {
+        "mae": 0.814187,
+        "rmse": 1.116952,
+        "pearson_r": 0.692207,
+        "spearman_rho": 0.679592,
+        "ccc": 0.669689,
+        "true_std": 1.538226,
+        "pred_std": 1.187768
+      },
+      "fluency": {
+        "mae": 0.667818,
+        "rmse": 0.927404,
+        "pearson_r": 0.765339,
+        "spearman_rho": 0.754483,
+        "ccc": 0.743727,
+        "true_std": 1.425016,
+        "pred_std": 1.144315
+      },
+      "completeness": {
+        "mae": 0.263361,
+        "rmse": 0.587478,
+        "pearson_r": 0.049737,
+        "spearman_rho": 0.02471,
+        "ccc": 0.044007,
+        "true_std": 0.511744,
+        "pred_std": 0.312101
+      },
+      "prosodic": {
+        "mae": 0.676263,
+        "rmse": 0.932231,
+        "pearson_r": 0.761332,
+        "spearman_rho": 0.753717,
+        "ccc": 0.740111,
+        "true_std": 1.433177,
+        "pred_std": 1.134102
+      }
+    },
+    "macro_avg": {
+      "mae": 0.605407,
+      "rmse": 0.891016,
+      "pearson_r_valid_mean": 0.567154
+    }
+  },
+  "speaker_level": {
+    "per_target": {
+      "accuracy": {
+        "mae": 0.432886,
+        "rmse": 0.609389,
+        "pearson_r": 0.8755,
+        "spearman_rho": 0.881636,
+        "ccc": 0.858953,
+        "true_std": 1.253396,
+        "pred_std": 1.030439
+      },
+      "fluency": {
+        "mae": 0.405298,
+        "rmse": 0.544018,
+        "pearson_r": 0.90471,
+        "spearman_rho": 0.901177,
+        "ccc": 0.880815,
+        "true_std": 1.216442,
+        "pred_std": 0.993708
+      },
+      "completeness": {
+        "mae": 0.138714,
+        "rmse": 0.305471,
+        "pearson_r": 0.021961,
+        "spearman_rho": 0.008054,
+        "ccc": 0.015083,
+        "true_std": 0.282379,
+        "pred_std": 0.115214
+      },
+      "prosodic": {
+        "mae": 0.403399,
+        "rmse": 0.559035,
+        "pearson_r": 0.901253,
+        "spearman_rho": 0.907425,
+        "ccc": 0.876018,
+        "true_std": 1.243591,
+        "pred_std": 0.9851
+      }
+    },
+    "macro_avg": {
+      "mae": 0.345074,
+      "rmse": 0.504478,
+      "pearson_r_valid_mean": 0.675856
+    },
+    "num_speakers": 125
+  },
+  "completeness_diagnostics": {
+    "completeness_eq_10": {
+      "count": 2485,
+      "true_mean": 10.0,
+      "pred_mean": 9.9252,
+      "mae": 0.232,
+      "rmse": 0.3204
+    },
+    "completeness_lt_10": {
+      "count": 15,
+      "true_mean": 4.3467,
+      "pred_mean": 9.8066,
+      "mae": 5.4599,
+      "rmse": 6.3647
+    }
+  },
+  "total_metadata_correlations": {
+    "true_vs_total_pcc": {
+      "accuracy": 0.941484,
+      "fluency": 0.843844,
+      "completeness": 0.289348,
+      "prosodic": 0.8501
+    },
+    "pred_vs_total_pcc": {
+      "accuracy": 0.715698,
+      "fluency": 0.71736,
+      "completeness": -0.012827,
+      "prosodic": 0.71703
+    },
+    "pred_mean4_vs_total_pcc": 0.711645
+  },
+  "predictions_csv": "D:\\C\u0110\\experiments\\results\\stage2_w2v2_tstcc_rnc_v2\\test_predictions.csv",
+  "plots": [
+    "D:\\C\u0110\\experiments\\plots\\stage2_w2v2_tstcc_rnc_v2\\stage2_w2v2_tstcc_rnc_v2_pred_vs_true.png",
+    "D:\\C\u0110\\experiments\\plots\\stage2_w2v2_tstcc_rnc_v2\\stage2_w2v2_tstcc_rnc_v2_residuals.png",
+    "D:\\C\u0110\\experiments\\plots\\stage2_w2v2_tstcc_rnc_v2\\stage2_w2v2_tstcc_rnc_v2_error_dist.png"
+  ]
+}

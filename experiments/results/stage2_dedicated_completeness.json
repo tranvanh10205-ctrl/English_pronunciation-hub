@@ -1,0 +1,29 @@
+{
+  "best_rare_weight": 5.0,
+  "best_alpha": 10.0,
+  "completeness_metrics": {
+    "mae": 0.077111,
+    "rmse": 0.505671,
+    "pearson_r": 0.163016,
+    "spearman_rho": 0.107241,
+    "ccc": 0.036415,
+    "true_std": 0.511744,
+    "pred_std": 0.057917
+  },
+  "completeness_diagnostics": {
+    "completeness_eq_10": {
+      "count": 2485,
+      "true_mean": 10.0,
+      "pred_mean": 9.9555,
+      "mae": 0.0445,
+      "rmse": 0.0722
+    },
+    "completeness_lt_10": {
+      "count": 15,
+      "true_mean": 4.3467,
+      "pred_mean": 9.8215,
+      "mae": 5.4749,
+      "rmse": 6.4617
+    }
+  }
+}

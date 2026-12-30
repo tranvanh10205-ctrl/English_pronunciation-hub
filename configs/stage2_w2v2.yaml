@@ -1,0 +1,32 @@
+dataset:
+  processed_root: data/processed_stage2
+
+model:
+  family: w2v2_tstcc_fusion
+  input_channels: 768
+  align_dim: 12
+  encoder:
+    channels: [128, 128, 128]
+    kernel_size: 5
+    stride: 1
+    dropout: 0.25
+  regression_head:
+    hidden_dim: 128
+    dropout: 0.25
+    num_targets: 4
+
+training:
+  pretrain:
+    epochs: 20
+    augmentations:
+      weak_noise_std: 0.03
+      weak_gain_db: 1.0
+      strong_freq_mask_param: 48
+      strong_time_mask_param: 25
+      strong_num_masks: 2
+      strong_max_segments: 4
+      strong_noise_std: 0.08
+  supervised:
+    epochs: 40
+    loss_fn: ccc_mse
+    ccc_weight: 0.5

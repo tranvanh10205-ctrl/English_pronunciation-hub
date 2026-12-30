@@ -1,0 +1,17 @@
+evaluation:
+  targets:
+    - accuracy
+    - fluency
+    - completeness
+    - prosodic
+  metadata_targets:
+    - total
+  metrics:
+    - mae
+    - rmse
+    - pearson_r
+    - spearman_rho
+    - ccc
+  handle_constant_targets: true
+  save_predictions_csv: true
+  save_plots: true

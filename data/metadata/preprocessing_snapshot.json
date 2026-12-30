@@ -1,0 +1,21 @@
+{
+  "sample_rate": 16000,
+  "mono": true,
+  "feature_type": "log_mel",
+  "n_mels": 80,
+  "n_fft": 400,
+  "win_length": 400,
+  "hop_length": 160,
+  "f_min": 0.0,
+  "f_max": 8000.0,
+  "power": 2.0,
+  "log_eps": 1e-06,
+  "max_duration_sec": 8.0,
+  "max_frames": 800,
+  "pad_value": 0.0,
+  "waveform_peak_normalize": true,
+  "feature_normalization": {
+    "mode": "train_channel_zscore",
+    "eps": 1e-06
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "ssl_run": "stage2_w2v2_tstcc_ssl_v2",
+  "ssl_summary": {
+    "mode": "self_supervised",
+    "epochs_completed": 15,
+    "best_epoch": 13,
+    "best_val_loss": 4.260822,
+    "final_train_loss": 3.613976,
+    "final_val_loss": 4.421484,
+    "peak_vram_mb": 364.11,
+    "elapsed_sec": 469.06,
+    "best_checkpoint": "D:\\C\u0110\\experiments\\checkpoints\\stage2_w2v2_tstcc_ssl_v2\\ckp_best.pt"
+  },
+  "ft_run": "stage2_w2v2_tstcc_rnc_v2",
+  "ft_summary": {
+    "mode": "fine_tune",
+    "trainable_param_count": 1272813,
+    "total_param_count": 1272813,
+    "epochs_completed": 23,
+    "best_epoch": 13,
+    "best_val_loss": 1.40107,
+    "best_val_metrics": {
+      "per_target": {
+        "accuracy": {
+          "mae": 0.803484,
+          "rmse": 1.095835,
+          "pearson_r": 0.783556,
+          "spearman_rho": 0.736487,
+          "ccc": 0.768276,
+          "true_std": 1.75833,
+          "pred_std": 1.444895
+        },
+        "fluency": {
+          "mae": 0.649004,
+          "rmse": 0.84616,
+          "pearson_r": 0.848873,
+          "spearman_rho": 0.763595,
+          "ccc": 0.838991,
+          "true_std": 1.558372,
+          "pred_std": 1.410155
+        },
+        "completeness": {
+          "mae": 0.228116,
+          "rmse": 0.304093,
+          "pearson_r": 0.071094,
+          "spearman_rho": 0.066412,
+          "ccc": 0.038326,
+          "true_std": 0.088366,
+          "pred_std": 0.293307
+        },
+        "prosodic": {
+          "mae": 0.66698,
+          "rmse": 0.838259,
+          "pearson_r": 0.841887,
+          "spearman_rho": 0.767571,
+          "ccc": 0.83503,
+          "true_std": 1.529868,
+          "pred_std": 1.38075
+        }
+      },
+      "macro_avg": {
+        "mae": 0.586896,
+        "rmse": 0.771087,
+        "pearson_r_valid_mean": 0.636353
+      }
+    },
+    "peak_vram_mb": 192.07,
+    "elapsed_sec": 98.33,
+    "best_checkpoint": "D:\\C\u0110\\experiments\\checkpoints\\stage2_w2v2_tstcc_rnc_v2\\ckp_best.pt"
+  },
+  "completeness_separation": {
+    "evaluated_pairs": 200,
+    "mean_pred_completeness_full": 9.8295,
+    "mean_pred_completeness_incomplete": 5.6859,
+    "completeness_gap": 4.1436
+  },
+  "model_quality_gate_passed": true,
+  "model_quality_gate_checks": [
+    {
+      "metric": "speaker_accuracy_pcc",
+      "observed": 0.8755,
+      "threshold": 0.85,
+      "passed": true
+    },
+    {
+      "metric": "speaker_fluency_pcc",
+      "observed": 0.9047,
+      "threshold": 0.88,
+      "passed": true
+    },
+    {
+      "metric": "speaker_prosodic_pcc",
+      "observed": 0.9013,
+      "threshold": 0.88,
+      "passed": true
+    },
+    {
+      "metric": "utterance_accuracy_pcc",
+      "observed": 0.6922,
+      "threshold": 0.65,
+      "passed": true
+    },
+    {
+      "metric": "utterance_fluency_pcc",
+      "observed": 0.7653,
+      "threshold": 0.72,
+      "passed": true
+    },
+    {
+      "metric": "utterance_prosodic_pcc",
+      "observed": 0.7613,
+      "threshold": 0.72,
+      "passed": true
+    },
+    {
+      "metric": "vn_completeness_gap",
+      "observed": 4.1436,
+      "threshold": 2.0,
+      "passed": true
+    }
+  ]
+}

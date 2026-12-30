@@ -1,0 +1,105 @@
+{
+  "feature_shape_per_sample": [
+    80,
+    800
+  ],
+  "split_summary": {
+    "train": {
+      "utterances": 2000,
+      "speakers": 100,
+      "child_speakers": 46,
+      "adult_speakers": 54,
+      "completeness_lt_10_utts": 8,
+      "target_means": {
+        "accuracy": 7.6915,
+        "fluency": 7.767,
+        "completeness": 9.9936,
+        "prosodic": 7.465,
+        "total": 7.2405
+      }
+    },
+    "val": {
+      "utterances": 500,
+      "speakers": 25,
+      "child_speakers": 12,
+      "adult_speakers": 13,
+      "completeness_lt_10_utts": 2,
+      "target_means": {
+        "accuracy": 7.326,
+        "fluency": 7.574,
+        "completeness": 9.9944,
+        "prosodic": 7.252,
+        "total": 6.944
+      }
+    },
+    "test": {
+      "utterances": 2500,
+      "speakers": 125,
+      "child_speakers": 64,
+      "adult_speakers": 61,
+      "completeness_lt_10_utts": 15,
+      "target_means": {
+        "accuracy": 7.6956,
+        "fluency": 7.8396,
+        "completeness": 9.9661,
+        "prosodic": 7.5016,
+        "total": 7.2632
+      }
+    }
+  },
+  "extraction_diagnostics": {
+    "train": {
+      "utterances": 2000,
+      "truncated_count": 93,
+      "truncated_pct": 4.65,
+      "near_silent_count": 0,
+      "orig_frames_min": 160,
+      "orig_frames_median": 358.0,
+      "orig_frames_p95": 772.1499999999999,
+      "orig_frames_max": 2041
+    },
+    "val": {
+      "utterances": 500,
+      "truncated_count": 36,
+      "truncated_pct": 7.2,
+      "near_silent_count": 0,
+      "orig_frames_min": 185,
+      "orig_frames_median": 348.5,
+      "orig_frames_p95": 912.6999999999994,
+      "orig_frames_max": 1711
+    },
+    "test": {
+      "utterances": 2500,
+      "truncated_count": 54,
+      "truncated_pct": 2.16,
+      "near_silent_count": 0,
+      "orig_frames_min": 180,
+      "orig_frames_median": 351.0,
+      "orig_frames_p95": 674.0499999999997,
+      "orig_frames_max": 1223
+    }
+  },
+  "post_normalization_checks": {
+    "train": {
+      "finite": true,
+      "mean_abs_max": 0.0,
+      "std_min": 1.0,
+      "std_max": 1.0,
+      "pad_max_abs": 0.0
+    },
+    "val": {
+      "finite": true,
+      "mean_abs_max": 0.150565,
+      "std_min": 0.927267,
+      "std_max": 1.147261,
+      "pad_max_abs": 0.0
+    },
+    "test": {
+      "finite": true,
+      "mean_abs_max": 0.26739,
+      "std_min": 0.919992,
+      "std_max": 1.03439,
+      "pad_max_abs": 0.0
+    }
+  }
+}

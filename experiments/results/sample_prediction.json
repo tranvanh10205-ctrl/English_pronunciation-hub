@@ -1,0 +1,160 @@
+{
+  "model_run": "stage2_w2v2_tstcc_finetune",
+  "architecture": "w2v2_fusion",
+  "device": "cuda",
+  "has_reference_text": true,
+  "reference_text_source": "dataset",
+  "reference_text": "MARK IS GOING TO SEE ELEPHANT",
+  "asr_transcript": "MARGAE IS GOING JEST SEE ELEPHANT",
+  "speaking_rate_wpm": 107.1,
+  "was_truncated": false,
+  "scores": {
+    "accuracy": 8.53,
+    "fluency": 8.66,
+    "completeness": 7.83,
+    "prosodic": 8.39
+  },
+  "raw_neural_completeness": 9.81,
+  "assessment": {
+    "criteria": {
+      "accuracy": {
+        "score": 8.53,
+        "range": [
+          0.0,
+          10.0
+        ],
+        "level": "Excellent",
+        "reliable": true,
+        "explanation": "Phoneme articulation is clear and accurate."
+      },
+      "fluency": {
+        "score": 8.66,
+        "range": [
+          0.0,
+          10.0
+        ],
+        "level": "Excellent",
+        "reliable": true,
+        "explanation": "Smooth delivery with natural pacing and minimal hesitation."
+      },
+      "completeness": {
+        "score": 7.83,
+        "range": [
+          0.0,
+          10.0
+        ],
+        "level": "Good",
+        "reliable": true,
+        "explanation": "Omitted or very weak words detected: TO."
+      },
+      "prosodic": {
+        "score": 8.39,
+        "range": [
+          0.0,
+          10.0
+        ],
+        "level": "Good",
+        "reliable": true,
+        "explanation": "Natural intonation, rhythm, and sentence stress."
+      }
+    },
+    "overall_summary": {
+      "derived_score": 8.42,
+      "range": [
+        0.0,
+        10.0
+      ],
+      "level": "Good",
+      "note": "Weighted summary of 4 criteria (0.35*accuracy + 0.25*fluency + 0.15*completeness + 0.25*prosodic); derived heuristic, not ground-truth total."
+    }
+  },
+  "quality_gate": {
+    "duration_sec": 3.36,
+    "raw_peak": 0.57925,
+    "raw_rms": 0.08443,
+    "clipping_fraction": 0.0,
+    "active_speech_ratio": 0.5238,
+    "long_pause_count": 0,
+    "is_acceptable": true,
+    "warnings": []
+  },
+  "alignment": {
+    "asr_transcript": "MARGAE IS GOING JEST SEE ELEPHANT",
+    "reference_normalized": "MARK IS GOING TO SEE ELEPHANT",
+    "wer": 0.333333,
+    "cer": 0.241379,
+    "word_coverage": 0.666667,
+    "mean_token_log_prob": -0.760534,
+    "word_alignments": [
+      {
+        "word": "MARK",
+        "start_sec": 0.64,
+        "end_sec": 0.86,
+        "mean_prob": 0.7597,
+        "min_prob": 0.209,
+        "log_prob": -0.2749,
+        "status": "good"
+      },
+      {
+        "word": "IS",
+        "start_sec": 1.06,
+        "end_sec": 1.16,
+        "mean_prob": 0.9135,
+        "min_prob": 0.9126,
+        "log_prob": -0.0904,
+        "status": "good"
+      },
+      {
+        "word": "GOING",
+        "start_sec": 1.22,
+        "end_sec": 1.46,
+        "mean_prob": 0.9925,
+        "min_prob": 0.9741,
+        "log_prob": -0.0075,
+        "status": "good"
+      },
+      {
+        "word": "TO",
+        "start_sec": 1.54,
+        "end_sec": 1.66,
+        "mean_prob": 0.007,
+        "min_prob": 0.0064,
+        "log_prob": -4.961,
+        "status": "missing_or_weak"
+      },
+      {
+        "word": "SEE",
+        "start_sec": 1.78,
+        "end_sec": 1.92,
+        "mean_prob": 0.7485,
+        "min_prob": 0.4008,
+        "log_prob": -0.2897,
+        "status": "good"
+      },
+      {
+        "word": "ELEPHANT",
+        "start_sec": 2.18,
+        "end_sec": 2.76,
+        "mean_prob": 0.7715,
+        "min_prob": 0.0008,
+        "log_prob": -0.2595,
+        "status": "good"
+      }
+    ],
+    "alignment_vector": [
+      0.333333,
+      0.241379,
+      0.666667,
+      6.0,
+      6.0,
+      -0.760534,
+      0.007,
+      0.698783,
+      0.166667,
+      0.166667,
+      3.36,
+      1.785714
+    ]
+  },
+  "file_name": "000030012.WAV"
+}

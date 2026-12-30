@@ -1,0 +1,104 @@
+{
+  "train": {
+    "utterances": 2000,
+    "mean_wer": 0.5038,
+    "mean_word_coverage": 0.576,
+    "mean_token_log_prob": -0.8828,
+    "corr_with_accuracy": {
+      "wer": -0.5967,
+      "cer": -0.6256,
+      "word_coverage": 0.5562,
+      "ref_word_count": -0.1948,
+      "asr_word_count": -0.3292,
+      "mean_token_log_prob": 0.3997,
+      "min_word_prob": 0.4255,
+      "mean_word_prob": 0.5502,
+      "frac_words_prob_lt_05": -0.4887,
+      "frac_words_prob_lt_03": -0.3557,
+      "speech_duration_sec": -0.5651,
+      "words_per_sec": 0.3178
+    },
+    "corr_with_completeness": {
+      "wer": -0.0686,
+      "cer": -0.0829,
+      "word_coverage": 0.0683,
+      "ref_word_count": -0.0412,
+      "asr_word_count": -0.0516,
+      "mean_token_log_prob": 0.0649,
+      "min_word_prob": 0.0762,
+      "mean_word_prob": 0.0965,
+      "frac_words_prob_lt_05": -0.1024,
+      "frac_words_prob_lt_03": -0.0975,
+      "speech_duration_sec": -0.008,
+      "words_per_sec": -0.0412
+    }
+  },
+  "val": {
+    "utterances": 500,
+    "mean_wer": 0.5741,
+    "mean_word_coverage": 0.5219,
+    "mean_token_log_prob": -0.9236,
+    "corr_with_accuracy": {
+      "wer": -0.6237,
+      "cer": -0.654,
+      "word_coverage": 0.5745,
+      "ref_word_count": -0.2383,
+      "asr_word_count": -0.3955,
+      "mean_token_log_prob": 0.3664,
+      "min_word_prob": 0.3806,
+      "mean_word_prob": 0.5228,
+      "frac_words_prob_lt_05": -0.4413,
+      "frac_words_prob_lt_03": -0.2811,
+      "speech_duration_sec": -0.6164,
+      "words_per_sec": 0.4627
+    },
+    "corr_with_completeness": {
+      "wer": -0.0664,
+      "cer": -0.0897,
+      "word_coverage": 0.0749,
+      "ref_word_count": -0.0304,
+      "asr_word_count": -0.0253,
+      "mean_token_log_prob": 0.0906,
+      "min_word_prob": 0.0717,
+      "mean_word_prob": 0.1124,
+      "frac_words_prob_lt_05": -0.089,
+      "frac_words_prob_lt_03": -0.0745,
+      "speech_duration_sec": -0.0392,
+      "words_per_sec": 0.0444
+    }
+  },
+  "test": {
+    "utterances": 2500,
+    "mean_wer": 0.5095,
+    "mean_word_coverage": 0.5631,
+    "mean_token_log_prob": -0.9083,
+    "corr_with_accuracy": {
+      "wer": -0.5389,
+      "cer": -0.568,
+      "word_coverage": 0.5183,
+      "ref_word_count": -0.1149,
+      "asr_word_count": -0.19,
+      "mean_token_log_prob": 0.3807,
+      "min_word_prob": 0.4251,
+      "mean_word_prob": 0.4992,
+      "frac_words_prob_lt_05": -0.4432,
+      "frac_words_prob_lt_03": -0.3643,
+      "speech_duration_sec": -0.534,
+      "words_per_sec": 0.3399
+    },
+    "corr_with_completeness": {
+      "wer": -0.0842,
+      "cer": -0.1586,
+      "word_coverage": 0.1087,
+      "ref_word_count": 0.0424,
+      "asr_word_count": 0.1155,
+      "mean_token_log_prob": 0.3595,
+      "min_word_prob": 0.0906,
+      "mean_word_prob": 0.2132,
+      "frac_words_prob_lt_05": -0.186,
+      "frac_words_prob_lt_03": -0.3111,
+      "speech_duration_sec": -0.0271,
+      "words_per_sec": 0.1529
+    }
+  }
+}

@@ -1,0 +1,414 @@
+{
+  "environment": {
+    "python_version": "3.13.9",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch_version": "2.12.0+cpu",
+    "torch_cuda_version": null,
+    "cuda_available": false,
+    "gpu_devices": [],
+    "torchaudio_status": "error: OSError: Could not load this library: C:\\Users\\fpt1174\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\torchaudio\\lib\\libtorchaudio.pyd",
+    "torchaudio_version": null,
+    "ram_total_gb": 23.71,
+    "ram_available_gb": 9.9,
+    "disk_project_total_gb": 292.97,
+    "disk_project_free_gb": 140.18
+  },
+  "splits": {
+    "train": {
+      "utterance_count_wav_scp": 2500,
+      "utterance_count_utt2spk": 2500,
+      "utterance_count_text": 2500,
+      "speaker_count": 125,
+      "gender_counts": {
+        "m": 58,
+        "f": 67
+      },
+      "age_min": 6,
+      "age_max": 37,
+      "age_child_le_15_speakers": 58,
+      "age_adult_gt_15_speakers": 67,
+      "utts_per_speaker_min": 20,
+      "utts_per_speaker_max": 20,
+      "utts_per_speaker_mean": 20.0
+    },
+    "test": {
+      "utterance_count_wav_scp": 2500,
+      "utterance_count_utt2spk": 2500,
+      "utterance_count_text": 2500,
+      "speaker_count": 125,
+      "gender_counts": {
+        "m": 67,
+        "f": 58
+      },
+      "age_min": 6,
+      "age_max": 43,
+      "age_child_le_15_speakers": 64,
+      "age_adult_gt_15_speakers": 61,
+      "utts_per_speaker_min": 20,
+      "utts_per_speaker_max": 20,
+      "utts_per_speaker_mean": 20.0
+    },
+    "speaker_overlap_train_test": 0,
+    "utterance_overlap_train_test": 0,
+    "unique_sentences_train": 2500,
+    "unique_sentences_test": 2499,
+    "shared_sentences_train_test": 52
+  },
+  "extra_csvs": {
+    "metadata_check.csv": {
+      "exists": true,
+      "row_count": 5000,
+      "columns": [
+        "\ufeffsplit",
+        "utt_id",
+        "speaker_id",
+        "text",
+        "total",
+        "wav_path"
+      ]
+    },
+    "metadata_split.csv": {
+      "exists": true,
+      "row_count": 5000,
+      "columns": [
+        "\ufeffsplit",
+        "utt_id",
+        "speaker_id",
+        "text",
+        "total",
+        "wav_path",
+        "split_final",
+        "label"
+      ],
+      "split_final_counts": {
+        "train": 2000,
+        "val": 500,
+        "test": 2500
+      },
+      "split_final_speaker_counts": {
+        "train": 100,
+        "val": 25,
+        "test": 125
+      },
+      "split_final_speaker_overlaps": {
+        "train_vs_val": 0,
+        "train_vs_test": 0,
+        "val_vs_test": 0
+      },
+      "label_counts": {
+        "1": 1483,
+        "2": 2762,
+        "0": 755
+      }
+    }
+  },
+  "audio": {
+    "total_referenced": 5000,
+    "total_disk_wavs": 5245,
+    "unreferenced_disk_wavs": 245,
+    "missing_files": 0,
+    "corrupted_files": 0,
+    "zero_frame_files": 0,
+    "duplicate_audio_groups": 0,
+    "duplicate_audio_extra_files": 0,
+    "sample_rates": {
+      "16000": 5000
+    },
+    "channels": {
+      "1": 5000
+    },
+    "subtypes": {
+      "PCM_16": 5000
+    },
+    "formats": {
+      "WAV": 5000
+    },
+    "duration_sec": {
+      "min": 1.59,
+      "p05": 2.404,
+      "median": 3.5255,
+      "mean": 4.0086,
+      "p95": 7.432,
+      "p99": 11.0745,
+      "max": 20.408,
+      "total_hours": 5.567
+    }
+  },
+  "annotations": {
+    "scores_json_count": 5000,
+    "scores_detail_json_count": 5000,
+    "missing_score_entries": 0,
+    "extra_score_entries": 0,
+    "missing_fields": {},
+    "invalid_values_outside_0_10": {},
+    "completeness_scale_note": {
+      "scores_json_min_max": [
+        0.0,
+        10.0
+      ],
+      "scores_json_unique_values": [
+        0.0,
+        1.7,
+        5.0,
+        6.0,
+        6.7,
+        7.1,
+        7.5,
+        8.0,
+        8.6,
+        8.9,
+        9.0,
+        10.0
+      ],
+      "scores_detail_completeness_min_max": [
+        0.0,
+        1.0
+      ]
+    },
+    "total_vs_mean_of_4_targets": {
+      "exact_equal_count": 136,
+      "exact_equal_pct": 2.72,
+      "diff_min": -4.0,
+      "diff_max": 0.5,
+      "diff_mean": -0.9985,
+      "mae": 1.0032
+    },
+    "score_stats": {
+      "all": {
+        "accuracy": {
+          "count": 5000,
+          "missing": 0,
+          "min": 1.0,
+          "max": 10.0,
+          "mean": 7.657,
+          "std": 1.6187,
+          "median": 8.0,
+          "nunique": 9
+        },
+        "fluency": {
+          "count": 5000,
+          "missing": 0,
+          "min": 0.0,
+          "max": 10.0,
+          "mean": 7.784,
+          "std": 1.4926,
+          "median": 8.0,
+          "nunique": 11
+        },
+        "completeness": {
+          "count": 5000,
+          "missing": 0,
+          "min": 0.0,
+          "max": 10.0,
+          "mean": 9.9799,
+          "std": 0.3702,
+          "median": 10.0,
+          "nunique": 12
+        },
+        "prosodic": {
+          "count": 5000,
+          "missing": 0,
+          "min": 0.0,
+          "max": 10.0,
+          "mean": 7.462,
+          "std": 1.4689,
+          "median": 8.0,
+          "nunique": 11
+        },
+        "total": {
+          "count": 5000,
+          "missing": 0,
+          "min": 0.0,
+          "max": 10.0,
+          "mean": 7.2222,
+          "std": 1.6106,
+          "median": 8.0,
+          "nunique": 11
+        }
+      },
+      "train": {
+        "accuracy": {
+          "count": 2500,
+          "missing": 0,
+          "min": 3.0,
+          "max": 10.0,
+          "mean": 7.6184,
+          "std": 1.6946,
+          "median": 8.0,
+          "nunique": 8
+        },
+        "fluency": {
+          "count": 2500,
+          "missing": 0,
+          "min": 1.0,
+          "max": 10.0,
+          "mean": 7.7284,
+          "std": 1.5552,
+          "median": 8.0,
+          "nunique": 10
+        },
+        "completeness": {
+          "count": 2500,
+          "missing": 0,
+          "min": 6.7,
+          "max": 10.0,
+          "mean": 9.9938,
+          "std": 0.1083,
+          "median": 10.0,
+          "nunique": 6
+        },
+        "prosodic": {
+          "count": 2500,
+          "missing": 0,
+          "min": 1.0,
+          "max": 10.0,
+          "mean": 7.4224,
+          "std": 1.5028,
+          "median": 8.0,
+          "nunique": 10
+        },
+        "total": {
+          "count": 2500,
+          "missing": 0,
+          "min": 2.0,
+          "max": 10.0,
+          "mean": 7.1812,
+          "std": 1.6687,
+          "median": 8.0,
+          "nunique": 9
+        }
+      },
+      "test": {
+        "accuracy": {
+          "count": 2500,
+          "missing": 0,
+          "min": 1.0,
+          "max": 10.0,
+          "mean": 7.6956,
+          "std": 1.5385,
+          "median": 8.0,
+          "nunique": 9
+        },
+        "fluency": {
+          "count": 2500,
+          "missing": 0,
+          "min": 0.0,
+          "max": 10.0,
+          "mean": 7.8396,
+          "std": 1.4253,
+          "median": 8.0,
+          "nunique": 10
+        },
+        "completeness": {
+          "count": 2500,
+          "missing": 0,
+          "min": 0.0,
+          "max": 10.0,
+          "mean": 9.9661,
+          "std": 0.5118,
+          "median": 10.0,
+          "nunique": 10
+        },
+        "prosodic": {
+          "count": 2500,
+          "missing": 0,
+          "min": 0.0,
+          "max": 10.0,
+          "mean": 7.5016,
+          "std": 1.4335,
+          "median": 8.0,
+          "nunique": 10
+        },
+        "total": {
+          "count": 2500,
+          "missing": 0,
+          "min": 0.0,
+          "max": 10.0,
+          "mean": 7.2632,
+          "std": 1.5496,
+          "median": 8.0,
+          "nunique": 11
+        }
+      }
+    },
+    "correlation_pearson": {
+      "accuracy": {
+        "accuracy": 1.0,
+        "fluency": 0.7928,
+        "completeness": 0.1365,
+        "prosodic": 0.7829,
+        "total": 0.949
+      },
+      "fluency": {
+        "accuracy": 0.7928,
+        "fluency": 1.0,
+        "completeness": 0.2281,
+        "prosodic": 0.9243,
+        "total": 0.8513
+      },
+      "completeness": {
+        "accuracy": 0.1365,
+        "fluency": 0.2281,
+        "completeness": 1.0,
+        "prosodic": 0.2233,
+        "total": 0.2076
+      },
+      "prosodic": {
+        "accuracy": 0.7829,
+        "fluency": 0.9243,
+        "completeness": 0.2233,
+        "prosodic": 1.0,
+        "total": 0.8566
+      },
+      "total": {
+        "accuracy": 0.949,
+        "fluency": 0.8513,
+        "completeness": 0.2076,
+        "prosodic": 0.8566,
+        "total": 1.0
+      }
+    },
+    "correlation_spearman": {
+      "accuracy": {
+        "accuracy": 1.0,
+        "fluency": 0.7709,
+        "completeness": 0.1058,
+        "prosodic": 0.7647,
+        "total": 0.9015
+      },
+      "fluency": {
+        "accuracy": 0.7709,
+        "fluency": 1.0,
+        "completeness": 0.1043,
+        "prosodic": 0.8909,
+        "total": 0.834
+      },
+      "completeness": {
+        "accuracy": 0.1058,
+        "fluency": 0.1043,
+        "completeness": 1.0,
+        "prosodic": 0.1023,
+        "total": 0.1142
+      },
+      "prosodic": {
+        "accuracy": 0.7647,
+        "fluency": 0.8909,
+        "completeness": 0.1023,
+        "prosodic": 1.0,
+        "total": 0.8556
+      },
+      "total": {
+        "accuracy": 0.9015,
+        "fluency": 0.834,
+        "completeness": 0.1142,
+        "prosodic": 0.8556,
+        "total": 1.0
+      }
+    }
+  },
+  "generated_plots": [
+    "score_distributions.png",
+    "target_correlations.png",
+    "duration_distribution.png"
+  ]
+}

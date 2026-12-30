@@ -1,0 +1,128 @@
+{
+  "run_name": "ridge_acoustic_baseline",
+  "best_alpha_val": 300.0,
+  "best_val_macro_mae": 0.607441,
+  "num_utterances": 2500,
+  "utterance_level": {
+    "per_target": {
+      "accuracy": {
+        "mae": 0.947912,
+        "rmse": 1.28026,
+        "pearson_r": 0.563764,
+        "spearman_rho": 0.485227,
+        "ccc": 0.504412,
+        "true_std": 1.538226,
+        "pred_std": 0.961863
+      },
+      "fluency": {
+        "mae": 0.774272,
+        "rmse": 1.041011,
+        "pearson_r": 0.682947,
+        "spearman_rho": 0.621831,
+        "ccc": 0.635292,
+        "true_std": 1.425016,
+        "pred_std": 0.969843
+      },
+      "completeness": {
+        "mae": 0.048905,
+        "rmse": 0.510369,
+        "pearson_r": 0.135078,
+        "spearman_rho": 0.089806,
+        "ccc": 0.009951,
+        "true_std": 0.511744,
+        "pred_std": 0.018937
+      },
+      "prosodic": {
+        "mae": 0.813886,
+        "rmse": 1.08264,
+        "pearson_r": 0.657482,
+        "spearman_rho": 0.589061,
+        "ccc": 0.5984,
+        "true_std": 1.433177,
+        "pred_std": 0.926729
+      }
+    },
+    "macro_avg": {
+      "mae": 0.646244,
+      "rmse": 0.97857,
+      "pearson_r_valid_mean": 0.509818
+    }
+  },
+  "speaker_level": {
+    "per_target": {
+      "accuracy": {
+        "mae": 0.662237,
+        "rmse": 0.847142,
+        "pearson_r": 0.748462,
+        "spearman_rho": 0.597598,
+        "ccc": 0.685723,
+        "true_std": 1.253396,
+        "pred_std": 0.834565
+      },
+      "fluency": {
+        "mae": 0.569735,
+        "rmse": 0.71285,
+        "pearson_r": 0.82598,
+        "spearman_rho": 0.70578,
+        "ccc": 0.762159,
+        "true_std": 1.216442,
+        "pred_std": 0.810335
+      },
+      "completeness": {
+        "mae": 0.044547,
+        "rmse": 0.281097,
+        "pearson_r": 0.226216,
+        "spearman_rho": 0.117594,
+        "ccc": 0.021892,
+        "true_std": 0.282379,
+        "pred_std": 0.013843
+      },
+      "prosodic": {
+        "mae": 0.645106,
+        "rmse": 0.788408,
+        "pearson_r": 0.793194,
+        "spearman_rho": 0.659155,
+        "ccc": 0.712476,
+        "true_std": 1.243591,
+        "pred_std": 0.780748
+      }
+    },
+    "macro_avg": {
+      "mae": 0.480406,
+      "rmse": 0.657374,
+      "pearson_r_valid_mean": 0.648463
+    },
+    "num_speakers": 125
+  },
+  "completeness_diagnostics": {
+    "completeness_eq_10": {
+      "count": 2485,
+      "true_mean": 10.0,
+      "pred_mean": 9.9955,
+      "mae": 0.0153,
+      "rmse": 0.0193
+    },
+    "completeness_lt_10": {
+      "count": 15,
+      "true_mean": 4.3467,
+      "pred_mean": 9.9661,
+      "mae": 5.6195,
+      "rmse": 6.5842
+    }
+  },
+  "total_metadata_correlations": {
+    "true_vs_total_pcc": {
+      "accuracy": 0.941484,
+      "fluency": 0.843844,
+      "completeness": 0.289348,
+      "prosodic": 0.8501
+    },
+    "pred_vs_total_pcc": {
+      "accuracy": 0.579647,
+      "fluency": 0.599002,
+      "completeness": 0.10918,
+      "prosodic": 0.593617
+    },
+    "pred_mean4_vs_total_pcc": 0.597262
+  }
+}

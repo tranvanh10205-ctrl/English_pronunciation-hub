@@ -1,0 +1,58 @@
+{
+  "feature_shape_per_sample": [
+    163,
+    1000
+  ],
+  "extraction_diagnostics": {
+    "train": {
+      "utterances": 2000,
+      "truncated_count": 47,
+      "truncated_pct": 2.35,
+      "orig_frames_p95": 772.1499999999999,
+      "orig_frames_p99": 1195.2199999999998,
+      "orig_frames_max": 2041
+    },
+    "val": {
+      "utterances": 500,
+      "truncated_count": 20,
+      "truncated_pct": 4.0,
+      "orig_frames_p95": 912.6999999999994,
+      "orig_frames_p99": 1332.1499999999999,
+      "orig_frames_max": 1711
+    },
+    "test": {
+      "utterances": 2500,
+      "truncated_count": 12,
+      "truncated_pct": 0.48,
+      "orig_frames_p95": 674.0499999999997,
+      "orig_frames_p99": 922.0099999999998,
+      "orig_frames_max": 1223
+    }
+  },
+  "post_normalization_checks": {
+    "train": {
+      "finite": true,
+      "shape": [
+        2000,
+        163,
+        1000
+      ]
+    },
+    "val": {
+      "finite": true,
+      "shape": [
+        500,
+        163,
+        1000
+      ]
+    },
+    "test": {
+      "finite": true,
+      "shape": [
+        2500,
+        163,
+        1000
+      ]
+    }
+  }
+}

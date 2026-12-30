@@ -1,0 +1,2352 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Speaking Practice Hub – Luyện Nói Tiếng Anh Band 5.5</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Scrollbar for smooth experience */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Hide scrollbar for mobile horizontal pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth fade-in animation */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+
+    /* Floating decorative elements in hero */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-800">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-indigo-200">
+          <i class="fa-solid fa-comments text-lg"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-tight">
+            Speaking Practice Hub
+          </h1>
+          <p class="text-xs text-slate-500 font-medium hidden sm:block">
+            10 Chủ Đề Luyện Giao Tiếp Chuẩn Band 5.5
+          </p>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span
+          id="apiStatusBadge"
+          class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200"
+          title="Trạng thái kết nối FastAPI Backend"
+        >
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span>Đang kiểm tra API...</span>
+        </span>
+
+        <button
+          onclick="scrollToStudio()"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200 transition flex items-center gap-1.5"
+          title="Mở phòng chấm điểm phát âm AI"
+        >
+          <i class="fa-solid fa-microphone-lines"></i>
+          <span class="hidden md:inline">Chấm phát âm AI</span>
+          <span class="md:hidden">Chấm AI</span>
+        </button>
+
+        <button
+          onclick="openGuideModal()"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 transition flex items-center gap-1.5 border border-slate-200 bg-white"
+          title="Mẹo luyện tập hiệu quả"
+        >
+          <i class="fa-solid fa-lightbulb text-amber-500"></i>
+          <span class="hidden md:inline">Bí kíp luyện nói</span>
+          <span class="md:hidden">Bí kíp</span>
+        </button>
+
+        <button
+          onclick="pickRandomTopic()"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-teal-500 hover:from-indigo-700 hover:to-teal-600 shadow-sm hover:shadow transition flex items-center gap-2 active:scale-95"
+        >
+          <i class="fa-solid fa-shuffle"></i>
+          <span>Chủ đề ngẫu nhiên</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout Container -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="flex flex-col lg:flex-row gap-6">
+
+      <!-- Left Sidebar (Desktop) & Horizontal Topic Bar (Mobile) -->
+      <aside class="w-full lg:w-80 flex-shrink-0">
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-4 lg:sticky lg:top-22">
+          <!-- Search Input -->
+          <div class="relative mb-3">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+            <input
+              type="text"
+              id="topicSearch"
+              oninput="filterTopics(this.value)"
+              placeholder="Tìm chủ đề (VD: Health, Travel...)"
+              class="w-full pl-9 pr-4 py-2.5 bg-slate-100/80 border border-transparent focus:border-indigo-400 focus:bg-white rounded-2xl text-sm outline-none transition"
+            />
+          </div>
+
+          <div class="flex items-center justify-between px-1 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Danh sách 10 chủ đề</span>
+            <span id="progressBadge" class="text-xs font-semibold text-teal-600 bg-teal-50 px-2 py-0.5 rounded-full">
+              Đã xem: 1/10
+            </span>
+          </div>
+
+          <!-- Topic List Container -->
+          <nav id="topicNav" class="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-y-auto no-scrollbar pb-1 lg:max-h-[calc(100vh-230px)]">
+            <!-- Populated dynamically via JS -->
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="flex-1 min-w-0">
+        <!-- Dynamic Topic Hero Banner -->
+        <div id="topicBanner" class="rounded-3xl overflow-hidden shadow-md mb-6 transition-all duration-300">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Part Navigation Tabs -->
+        <div class="bg-white p-1.5 rounded-2xl border border-slate-200/80 shadow-sm mb-6 grid grid-cols-3 gap-1.5">
+          <button
+            onclick="switchTab('part1')"
+            id="tab-part1"
+            class="tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-indigo-600 text-white shadow-sm"
+          >
+            <i class="fa-solid fa-mug-hot"></i>
+            <span>Part 1: Khởi động</span>
+          </button>
+          <button
+            onclick="switchTab('part2')"
+            id="tab-part2"
+            class="tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100"
+          >
+            <i class="fa-solid fa-microphone-lines"></i>
+            <span>Part 2: Kể chuyện</span>
+          </button>
+          <button
+            onclick="switchTab('part3')"
+            id="tab-part3"
+            class="tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100"
+          >
+            <i class="fa-solid fa-people-arrows"></i>
+            <span>Part 3: Thảo luận</span>
+          </button>
+        </div>
+
+        <!-- Interactive Content Container -->
+        <div id="partContent" class="animate-fade-up">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Pronunciation Assessment Studio (FastAPI Integration) -->
+        <section id="pronunciationStudio" class="mt-8 bg-white rounded-3xl border border-indigo-200/80 shadow-sm overflow-hidden">
+          <div class="bg-gradient-to-r from-indigo-600 via-violet-600 to-teal-500 px-5 sm:px-6 py-4 text-white flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center text-lg">
+                <i class="fa-solid fa-wave-square"></i>
+              </div>
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold leading-tight">Phòng Chấm Điểm Phát Âm AI</h3>
+                <p class="text-xs text-indigo-100">SpeechOcean762 · TS-TCC + Wav2Vec2 Forced Alignment</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="modelSelect" class="text-xs font-semibold text-indigo-100 hidden sm:inline">Mô hình:</label>
+              <select
+                id="modelSelect"
+                class="bg-white/15 hover:bg-white/25 text-white text-xs font-semibold rounded-xl px-3 py-1.5 border border-white/30 outline-none focus:bg-slate-900/60"
+              >
+                <option value="stage2_w2v2_tstcc_finetune" class="text-slate-900">stage2_w2v2_tstcc_finetune</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-6 space-y-5">
+            <!-- Reference Text Input -->
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <label for="referenceTextInput" class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                  <i class="fa-solid fa-align-left text-indigo-500"></i>
+                  <span>Văn bản mẫu (Reference Text)</span>
+                </label>
+                <div class="flex items-center gap-2">
+                  <span id="assessmentModeBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200">
+                    Chế độ: Nói tự do (Free Speech)
+                  </span>
+                  <button
+                    type="button"
+                    onclick="clearReferenceText()"
+                    class="text-xs font-semibold text-slate-500 hover:text-rose-600 transition"
+                  >
+                    <i class="fa-solid fa-eraser mr-1"></i>Xóa mẫu
+                  </button>
+                </div>
+              </div>
+              <textarea
+                id="referenceTextInput"
+                rows="3"
+                oninput="updateAssessmentModeBadge()"
+                placeholder="Bấm 'Chấm phát âm câu này' ở bất kỳ câu mẫu nào phía trên, hoặc nhập câu tiếng Anh bạn muốn đọc. Để trống nếu muốn chấm ở chế độ Nói tự do (Free Speech)."
+                class="w-full p-3.5 rounded-2xl bg-slate-50 border border-slate-200 focus:border-indigo-400 focus:bg-white text-sm text-slate-800 outline-none transition resize-y"
+              ></textarea>
+            </div>
+
+            <!-- Audio Recording & Upload Controls -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Microphone Recorder -->
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                    <i class="fa-solid fa-microphone text-rose-500 mr-1"></i> Ghi âm trực tiếp
+                  </span>
+                  <span id="recTimer" class="font-mono text-xs font-bold text-slate-600 bg-white px-2.5 py-1 rounded-lg border border-slate-200">
+                    00:00
+                  </span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    id="recToggleBtn"
+                    onclick="toggleRecording()"
+                    class="flex-1 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 shadow-sm"
+                  >
+                    <i class="fa-solid fa-circle-dot"></i>
+                    <span>Bắt đầu ghi âm</span>
+                  </button>
+                </div>
+                <p class="text-[11px] text-slate-500">
+                  Tự động ghi chuẩn WAV 16kHz Mono tương thích trực tiếp với mô hình.
+                </p>
+              </div>
+
+              <!-- File Upload -->
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                    <i class="fa-solid fa-file-audio text-indigo-500 mr-1"></i> Hoặc tải file âm thanh
+                  </span>
+                  <span id="selectedFileBadge" class="text-[11px] font-semibold text-slate-500 truncate max-w-[160px]">
+                    Chưa chọn file
+                  </span>
+                </div>
+                <label class="cursor-pointer py-2.5 px-4 rounded-xl bg-white hover:bg-indigo-50 border border-dashed border-indigo-300 text-indigo-700 text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-upload"></i>
+                  <span>Chọn file (.wav, .mp3, .flac...)</span>
+                  <input
+                    type="file"
+                    id="audioFileInput"
+                    accept="audio/*,.wav,.mp3,.flac,.ogg"
+                    onchange="handleAudioFileSelected(event)"
+                    class="hidden"
+                  />
+                </label>
+                <p class="text-[11px] text-slate-500">
+                  Hỗ trợ ghi âm mẫu hoặc file thu âm sẵn trên máy tính.
+                </p>
+              </div>
+            </div>
+
+            <!-- Audio Preview & Analyze Action -->
+            <div id="audioReadyBar" class="hidden p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100 flex flex-col sm:flex-row items-center gap-3">
+              <audio id="audioPreview" controls class="w-full sm:flex-1 h-10"></audio>
+              <button
+                type="button"
+                id="analyzeBtn"
+                onclick="submitPronunciationAnalysis()"
+                class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-teal-500 hover:from-indigo-700 hover:to-teal-600 text-white text-sm font-bold shadow-sm transition flex items-center justify-center gap-2 disabled:opacity-50"
+              >
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>Chấm điểm phát âm</span>
+              </button>
+            </div>
+
+            <!-- Error Banner -->
+            <div id="apiErrorBox" class="hidden p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-start gap-2.5">
+              <i class="fa-solid fa-circle-exclamation mt-0.5 text-rose-600"></i>
+              <div id="apiErrorText"></div>
+            </div>
+
+            <!-- Assessment Result Container -->
+            <div id="assessmentResult" class="hidden space-y-5 pt-2 border-t border-slate-100">
+              <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Session History -->
+            <div id="sessionHistoryPanel" class="hidden pt-4 border-t border-slate-200 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="text-sm font-extrabold text-slate-800 flex items-center gap-2">
+                  <i class="fa-solid fa-clock-rotate-left text-indigo-500"></i>
+                  <span>Lịch sử chấm điểm trong phiên</span>
+                </h4>
+                <button
+                  type="button"
+                  onclick="clearSessionHistory()"
+                  class="text-xs font-semibold text-slate-500 hover:text-rose-600 transition"
+                >
+                  Xóa lịch sử
+                </button>
+              </div>
+              <div id="sessionAvgSummary" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700"></div>
+              <div id="sessionHistoryList" class="space-y-2"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Prev/Next Topic Navigation -->
+        <div class="mt-8 flex items-center justify-between gap-4 pt-4 border-t border-slate-200">
+          <button
+            onclick="navigateTopic(-1)"
+            id="prevTopicBtn"
+            class="px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-slate-700 hover:border-indigo-300 hover:text-indigo-600 font-semibold text-sm transition flex items-center gap-2 shadow-sm disabled:opacity-40 disabled:pointer-events-none"
+          >
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Chủ đề trước</span>
+          </button>
+
+          <span id="bottomPageIndicator" class="text-xs sm:text-sm font-bold text-slate-400">
+            Topic 01 / 10
+          </span>
+
+          <button
+            onclick="navigateTopic(1)"
+            id="nextTopicBtn"
+            class="px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-slate-700 hover:border-indigo-300 hover:text-indigo-600 font-semibold text-sm transition flex items-center gap-2 shadow-sm disabled:opacity-40 disabled:pointer-events-none"
+          >
+            <span>Chủ đề tiếp theo</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <!-- Speaking Tips Modal (Replaces alert/popup) -->
+  <div id="guideModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-slate-100 animate-fade-up relative">
+      <button
+        onclick="closeGuideModal()"
+        class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center absolute top-5 right-5 transition"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl">
+          <i class="fa-solid fa-star"></i>
+        </div>
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Bí Kíp Luyện Nói Chuẩn Band 5.5</h2>
+          <p class="text-xs text-slate-500">Phương pháp thực hành tự nhiên, trôi chảy & dễ nhớ</p>
+        </div>
+      </div>
+
+      <div class="space-y-3.5 text-sm text-slate-600 leading-relaxed">
+        <div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-100">
+          <p class="font-bold text-indigo-900 mb-1"><i class="fa-solid fa-1 mr-1.5 text-indigo-600"></i>Part 1 – Khởi động (2–3 câu/câu hỏi)</p>
+          <p>Trả lời trực tiếp câu hỏi (Yes/No hoặc ý chính) + thêm 1 lý do hoặc ví dụ ngắn. Không cần từ vựng quá hàn lâm, ưu tiên nói rõ ràng và tự nhiên.</p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-teal-50/70 border border-teal-100">
+          <p class="font-bold text-teal-900 mb-1"><i class="fa-solid fa-2 mr-1.5 text-teal-600"></i>Part 2 – Kể chuyện theo Cue Card (8–10 câu)</p>
+          <p>Dùng <strong>1 phút chuẩn bị</strong> để gạch nhanh các từ khóa theo 4 gợi ý trên thẻ. Sau đó bật đồng hồ <strong>2 phút</strong> và kể thành một câu chuyện liền mạch (45 giây – 2 phút).</p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-100">
+          <p class="font-bold text-amber-900 mb-1"><i class="fa-solid fa-3 mr-1.5 text-amber-600"></i>Part 3 – Thảo luận mở rộng (2–3 câu/câu hỏi)</p>
+          <p>Đưa ra quan điểm cá nhân (<em>I think... / In my opinion...</em>) kèm giải thích ngắn gọn hoặc so sánh đơn giản (xưa và nay, người trẻ và người lớn tuổi).</p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end">
+        <button
+          onclick="closeGuideModal()"
+          class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition shadow-sm"
+        >
+          Đã hiểu, bắt đầu luyện tập!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-lg text-sm font-medium flex items-center gap-2.5">
+    <i class="fa-solid fa-circle-check text-teal-400"></i>
+    <span id="toastText">Đã sao chép mẫu câu!</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA: 10 SPEAKING PRACTICE TOPICS (BAND 5.5)
+    // Framed strictly as educational self-study & speaking practice topics.
+    // =========================================================================
+    const topicsData = [
+      {
+        id: 1,
+        code: "Topic 01",
+        title: "Health & Daily Habits",
+        vnTitle: "Sức Khỏe & Thói Quen Hằng Ngày",
+        gradient: "from-emerald-500 via-teal-500 to-cyan-600",
+        badgeBg: "bg-emerald-100 text-emerald-700",
+        icon: "fa-heart-pulse",
+        illustration: `
+          <svg viewBox="0 0 220 150" class="w-44 sm:w-52 h-auto animate-float drop-shadow-md">
+            <circle cx="110" cy="75" r="62" fill="rgba(255,255,255,0.16)"/>
+            <circle cx="110" cy="75" r="46" fill="rgba(255,255,255,0.22)"/>
+            <!-- Heart Shape -->
+            <path d="M110 112 C110 112 72 86 72 62 C72 50 81 42 92 42 C100 42 106 47 110 53 C114 47 120 42 128 42 C139 42 148 50 148 62 C148 86 110 112 110 112 Z" fill="#ffffff"/>
+            <!-- Pulse Line -->
+            <polyline points="82,70 96,70 102,56 110,84 118,62 123,70 138,70" fill="none" stroke="#10b981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Floating Apple & Moon Badges -->
+            <circle cx="52" cy="48" r="14" fill="#fef08a"/>
+            <path d="M52 41 C55 37 59 38 58 42" stroke="#15803d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <circle cx="52" cy="50" r="7" fill="#ef4444"/>
+            <circle cx="168" cy="102" r="15" fill="#e0f2fe"/>
+            <path d="M171 95 A8 8 0 1 0 171 109 A6 6 0 1 1 171 95 Z" fill="#0284c7"/>
+          </svg>
+        `,
+        part1: [
+          {
+            q: "Tell me about your neighborhood.",
+            hints: ["peaceful (yên bình)", "friendly neighbors (hàng xóm thân thiện)", "convenient (tiện lợi)", "shops and cafes"],
+            sample: "I live in a peaceful neighborhood in the city. It is very convenient because there are many shops, supermarkets, and coffee shops near my house. Also, my neighbors are really friendly and helpful."
+          },
+          {
+            q: "Do you often make a list?",
+            hints: ["to-do list (danh sách việc cần làm)", "shopping list", "forget things (quên đồ)", "save time"],
+            sample: "Yes, I often make a to-do list on my phone every morning. It helps me remember important tasks and manage my time better. When I go to the supermarket, I also write a shopping list so I don't buy unnecessary things."
+          },
+          {
+            q: "Do you think museums are important?",
+            hints: ["learn about history (học về lịch sử)", "culture (văn hóa)", "preserve (bảo tồn)", "interesting"],
+            sample: "Yes, I think museums are very important. They help young people learn about the history and culture of their country. Without museums, we might forget important events from the past."
+          }
+        ],
+        part2: {
+          prompt: "Describe an article about health you read online",
+          bullets: [
+            "What the article was",
+            "When and where you read it",
+            "What you learned from it",
+            "And explain why you think it is a good or bad article"
+          ],
+          outline: [
+            { label: "What", text: "An article about healthy eating / sleep / insomnia (mất ngủ) / staying up late." },
+            { label: "When & Where", text: "Last week / a few days ago, on a popular health website while browsing before bed." },
+            { label: "What you learned", text: "Using phones before sleep causes insomnia; drink warm water & turn off devices 30 mins early." },
+            { label: "Good or bad", text: "Very good and practical -> makes me more aware of my health and change my daily habits." }
+          ],
+          model: "I would like to talk about an interesting article about health that I read online last week. It was about the bad effects of staying up late and how to get better sleep. I found this article on a popular health website while I was surfing the Internet before going to bed. From the article, I learned many useful facts. For example, it said that using smartphones before sleeping can make our brains tired and cause insomnia. It also gave some simple advice, such as drinking warm water and turning off electronic devices 30 minutes before sleeping. I think this is a very good article because the information is clear and easy to understand. Moreover, the advice is practical and comes from real doctors. After reading it, I became more aware of my health and started going to bed earlier."
+        },
+        part3: [
+          {
+            q: "What is the distinction between information on TV and information in magazines?",
+            sample: "The main difference is how people receive the information. TV uses moving pictures and sound, so it is more lively and easy to watch. In contrast, magazines only have text and photos, so people need more time to read them."
+          },
+          {
+            q: "Do people still purchase magazines in your own country?",
+            sample: "Yes, some people still buy magazines, especially older people or fashion lovers. However, the number is much smaller than in the past because most people read news online for free now."
+          },
+          {
+            q: "Do you feel the people now are healthier than people in the past?",
+            sample: "Yes and no. Today, people have better hospitals and medicine, so they can cure many diseases. However, modern life is very stressful, and many people eat too much fast food and do less exercise than people in the past."
+          }
+        ]
+      },
+      {
+        id: 2,
+        code: "Topic 02",
+        title: "Wildlife & Nature",
+        vnTitle: "Thế Giới Động Vật & Thiên Nhiên",
+        gradient: "from-amber-500 via-orange-500 to-rose-500",
+        badgeBg: "bg-amber-100 text-amber-800",
+        icon: "fa-paw",
+        illustration: `
+          <svg viewBox="0 0 220 150" class="w-44 sm:w-52 h-auto animate-float drop-shadow-md">
+            <circle cx="110" cy="75" r="60" fill="rgba(255,255,255,0.18)"/>
+            <!-- Cute Fluffy Alpaca / Animal Face -->
+            <ellipse cx="92" cy="40" rx="7" ry="16" fill="#ffffff"/>
+            <ellipse cx="128" cy="40" rx="7" ry="16" fill="#ffffff"/>
+            <ellipse cx="92" cy="40" rx="3.5" ry="10" fill="#fed7aa"/>
+            <ellipse cx="128" cy="40" rx="3.5" ry="10" fill="#fed7aa"/>
+            <circle cx="110" cy="76" r="34" fill="#ffffff"/>
+            <circle cx="88" cy="64" r="12" fill="#ffffff"/>
+            <circle cx="132" cy="64" r="12" fill="#ffffff"/>
+            <circle cx="110" cy="52" r="14" fill="#ffffff"/>
+            <!-- Eyes & Smile -->
+            <circle cx="98" cy="74" r="4" fill="#1e293b"/>
+            <circle cx="122" cy="74" r="4" fill="#1e293b"/>
+            <circle cx="99.5" cy="72.5" r="1.5" fill="#ffffff"/>
+            <circle cx="123.5" cy="72.5" r="1.5" fill="#ffffff"/>
+            <ellipse cx="110" cy="84" rx="9" ry="7" fill="#ffedd5"/>
+            <path d="M106 83 Q110 87 114 83" stroke="#9a3412" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Leaf -->
+            <path d="M158 52 C172 45 178 58 164 66 C156 70 152 60 158 52 Z" fill="#bbf7d0"/>
+          </svg>
+        `,
+        part1: [
+          {
+            q: "Do you live in a house or in an apartment?",
+            hints: ["bedsit (phòng trọ khép kín)", "apartment", "house", "clean and comfortable"],
+            sample: "Currently, I live in a small apartment in the city. I have lived here for about two years with my close friend. It is not very big, but it is clean, comfortable, and close to my school."
+          },
+          {
+            q: "Do you often go to the library?",
+            hints: ["far from home", "prefer coffee shop / cafe", "study or read books"],
+            sample: "No, not really, because I am a bit lazy to go to the library and it is quite far from my house. Instead, I usually go to a quiet coffee shop near my home to study or read books."
+          },
+          {
+            q: "What kinds of birthday gifts do you like to receive?",
+            hints: ["perfume (nước hoa)", "practical gift", "feel more confident"],
+            sample: "I really like receiving perfume on my birthday. It is a practical gift that I can use in my daily life. Whenever I wear nice perfume, I feel much more confident when going out with my friends."
+          }
+        ],
+        part2: {
+          prompt: "Describe a time when you saw an interesting bird/animal",
+          bullets: [
+            "What it looks like",
+            "When did you see it?",
+            "Where do you see it?",
+            "And explain why you found it interesting?"
+          ],
+          outline: [
+            { label: "What animal", text: "Alpaca (lạc đà không bướu) / Sphynx cat / Owl / Peacock." },
+            { label: "When & Where", text: "Last summer / last year, at a wildlife park in Da Lat with my family." },
+            { label: "Appearance", text: "Medium size, thick soft white fur, long neck, big dark eyes, eats grass." },
+            { label: "Why interesting", text: "Very friendly, funny smiling face, loves taking photos with visitors." }
+          ],
+          model: "I would like to talk about an interesting animal that I saw last year, which is an alpaca. I saw it when I visited a wildlife park in Da Lat with my family during our summer holiday. At first sight, the alpaca looked very cute and funny. It had a long neck, big dark eyes, and very thick, soft white fur. It was about the size of a small horse, and it only ate grass and vegetables. When we walked near it, the alpaca was not shy at all. In fact, it came close to us to ask for food and even looked at the camera when we took pictures. I found this animal really interesting because its face always looked like it was smiling. Seeing it was a wonderful experience and helped me relax after a busy time at school."
+        },
+        part3: [
+          {
+            q: "Why do people keep pets?",
+            sample: "People keep pets mainly for companionship. Pets like dogs and cats can give emotional support, reduce stress, and help people feel less lonely after a hard day at work."
+          },
+          {
+            q: "Do people in your country keep exotic pets?",
+            sample: "Yes, some young people in my country keep exotic pets like snakes, lizards, or hedgehogs. They think these animals look unique and cool, although they are quite expensive to take care of."
+          },
+          {
+            q: "What is the purpose of having zoos?",
+            sample: "Zoos help protect endangered animals from extinction by giving them a safe place to live and food to eat. Besides, zoos are good places for children to learn about wildlife in real life."
+          },
+          {
+            q: "Why do some people refuse to eat meat?",
+            sample: "Some people stop eating meat because they love animals and think it is wrong to kill them for food. Others become vegetarians for health reasons, because eating too much meat can cause heart disease."
+          },
+          {
+            q: "Do you think people do not respect animals these days?",
+            sample: "I think people respect animals more than before. Nowadays, there are many laws to protect wildlife, and more people treat their pets like family members."
+          }
+        ]
+      },
+      {
+        id: 3,
+        code: "Topic 03",
+        title: "Work & Career",
+        vnTitle: "Công Việc & Định Hướng Nghề Nghiệp",
+        gradient: "from-indigo-600 via-blue-600 to-sky-500",
+        badgeBg: "bg-indigo-100 text-indigo-700",
+        icon: "fa-briefcase",
+        illustration: `
+          <svg viewBox="0 0 220 150" class="w-44 sm:w-52 h-auto animate-float drop-shadow-md">
+            <circle cx="110" cy="75" r="60" fill="rgba(255,255,255,0.16)"/>
+            <!-- Laptop -->
+            <rect x="64" y="42" width="92" height="58" rx="8" fill="#ffffff"/>
+            <rect x="71" y="49" width="78" height="44" rx="4" fill="#e0e7ff"/>
+            <!-- Chart bars on screen -->
+            <rect x="82" y="73" width="10" height="14" rx="2" fill="#6366f1"/>
+            <rect x="98" y="65" width="10" height="22" rx="2" fill="#3b82f6"/>
+            <rect x="114" y="57" width="10" height="30" rx="2" fill="#0ea5e9"/>
+            <rect x="130" y="68" width="10" height="19" rx="2" fill="#f59e0b"/>
+            <!-- Laptop Base -->
+            <path d="M54 100 L166 100 L160 108 L60 108 Z" fill="#cbd5e1"/>
+            <!-- Coffee Mug -->
+            <rect x="155" y="76" width="18" height="22" rx="4" fill="#fbbf24"/>
+            <path d="M173 80 C179 80 179 92 173 92" stroke="#fbbf24" stroke-width="3" fill="none"/>
+          </svg>
+        `,
+        part1: [
+          {
+            q: "What do you like about your studies?",
+            hints: ["practical for future career", "high salaries", "global issues and society"],
+            sample: "What I like most about my studies is that my major is very practical for my future career. It helps me understand more about global issues and society. Also, I hope this degree will help me get a good job with a high salary after graduation."
+          },
+          {
+            q: "What do you do to help you concentrate?",
+            hints: ["quiet place", "use headphones", "turn off phone notifications"],
+            sample: "To concentrate better, I usually sit in a quiet place like my bedroom or a quiet cafe. I also put on my headphones to block out noise and turn off notifications on my phone so I don't get distracted."
+          },
+          {
+            q: "How do people often celebrate birthdays in your country?",
+            hints: ["family and close friends", "restaurant", "birthday cake and gifts"],
+            sample: "In my country, people usually celebrate their birthdays with family and close friends. They often go to a restaurant or have a small party at home with delicious food, a birthday cake, and gifts."
+          }
+        ],
+        part2: {
+          prompt: "Describe a job that you dislike",
+          bullets: [
+            "What is the job",
+            "Why you don’t want to do it",
+            "How you feel about the job"
+          ],
+          outline: [
+            { label: "What job", text: "Accountant (kế toán) – learned about it from my older sister." },
+            { label: "Why not", text: "Work with thousands of numbers -> repetitive; requires 100% accuracy; overtime stress." },
+            { label: "Job market", text: "Very competitive job market, hard to find a secure position." },
+            { label: "How you feel", text: "Boring, high-pressure, not suitable for a creative and sociable person like me." }
+          ],
+          model: "I would like to describe a job that I would never want to do, which is working as an accountant. I know a lot about this job because my older sister is an accountant at a big company. Every day, she has to sit in front of a computer for eight hours and work with thousands of numbers. I don't want to do this job because it is very repetitive and boring. Moreover, it requires 100% accuracy, because even a small mistake with money can cause big problems for the company. At the end of each month, she often has to work overtime, which makes her extremely stressed. The job market is also very competitive, so it is hard to find a secure position. Personally, I am a creative person and I like talking to people, so I feel that being an accountant is totally not for me."
+        },
+        part3: [
+          {
+            q: "What kind of jobs are boring?",
+            sample: "I think jobs with repetitive tasks are very boring, such as working in a factory or entering data into a computer all day. These jobs don't need much creativity, and sometimes they are also low-paid with high pressure."
+          },
+          {
+            q: "Why do some people stay in boring jobs?",
+            sample: "Many people stay in boring jobs because they want stability and a safe monthly salary. Also, some workers do not have enough qualifications or confidence to change to a new career."
+          },
+          {
+            q: "What can people do to stop feeling bored?",
+            sample: "When people feel bored, they should try something new outside of work. For example, they can travel to new places, go to the gym, or hang out with their friends on the weekend."
+          },
+          {
+            q: "Can robots replace human workers?",
+            sample: "No, I don't think robots can completely replace humans. Robots are good at doing repetitive work in factories, but they cannot do jobs that need creativity, feelings, and communication like teachers or doctors."
+          }
+        ]
+      },
+      {
+        id: 4,
+        code: "Topic 04",
+        title: "Weather & Travel",
+        vnTitle: "Thời Tiết & Những Chuyến Đi",
+        gradient: "from-sky-500 via-cyan-500 to-blue-600",
+        badgeBg: "bg-sky-100 text-sky-700",
+        icon: "fa-plane-departure",
+        illustration: `
+          <svg viewBox="0 0 220 150" class="w-44 sm:w-52 h-auto animate-float drop-shadow-md">
+            <circle cx="110" cy="75" r="60" fill="rgba(255,255,255,0.18)"/>
+            <!-- Sun -->
+            <circle cx="145" cy="48" r="18" fill="#fde047"/>
+            <!-- Cloud -->
+            <path d="M68 92 H136 A16 16 0 0 0 134 60 A22 22 0 0 0 92 56 A18 18 0 0 0 68 92 Z" fill="#ffffff"/>
+            <!-- Raindrops -->
+            <line x1="84" y1="100" x2="79" y2="112" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+            <line x1="104" y1="100" x2="99" y2="112" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+            <line x1="124" y1="100" x2="119" y2="112" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+            <!-- Paper Airplane -->
+            <polygon points="48,54 84,42 64,66" fill="#fef08a"/>
+            <polygon points="64,66 84,42 72,72" fill="#facc15"/>
+          </svg>
+        `,
+        part1: [
+          {
+            q: "How has your hometown changed over the past 10 years?",
+            hints: ["more modern", "tall buildings", "wider roads", "more traffic and air pollution"],
+            sample: "My hometown has changed a lot over the past 10 years. It has become much more modern with many new shopping malls, tall buildings, and wider roads. However, there is also more traffic and air pollution now."
+          },
+          {
+            q: "Are there many museums in your hometown?",
+            hints: ["not many", "local history museum", "school trips"],
+            sample: "Actually, there are not many museums in my hometown, only two or three small ones. The most famous one is the local history museum, where students sometimes go on school trips."
+          },
+          {
+            q: "Do you often use dictionaries?",
+            hints: ["online dictionary", "fast and convenient", "meaning and pronunciation"],
+            sample: "Yes, I use an online dictionary almost every day when I study English. It is very fast and convenient for checking the meaning and pronunciation of new words."
+          }
+        ],
+        part2: {
+          prompt: "Describe a trip that has been delayed by the weather",
+          bullets: [
+            "When it was",
+            "Why it was important",
+            "How it was delayed",
+            "And explain how you felt about it"
+          ],
+          outline: [
+            { label: "When", text: "Last summer." },
+            { label: "Why important", text: "A family vacation to Da Nang to celebrate the end of my school year." },
+            { label: "How delayed", text: "Big storm with heavy rain and strong winds -> flight delayed for 5 hours at the airport." },
+            { label: "How you felt", text: "Disappointed and tired at first -> drank coffee and talked -> learned to check weather forecast." }
+          ],
+          model: "I would like to talk about a trip to Da Nang that was delayed because of bad weather last summer. This trip was very important to me because it was a family vacation to celebrate the end of my school year. We had booked the flight tickets and hotel a month in advance, so everyone was very excited. However, on the day of our flight, there was a big storm with heavy rain and strong winds. Because it was unsafe to fly, the airline announced that our flight was delayed for five hours. We had to sit at the airport and wait for a long time. At first, I felt really disappointed and tired because we lost half a day of our holiday. To pass the time, my family drank coffee and talked together at the airport. After this experience, I learned that we should always check the weather forecast carefully before going on a trip."
+        },
+        part3: [
+          {
+            q: "How does weather affect people in your country?",
+            sample: "Weather affects people's daily lives a lot in Vietnam. During the rainy season, heavy rain often causes flooding and terrible traffic jams, while in summer, the hot weather makes people feel tired when working outside."
+          },
+          {
+            q: "Do you think that the weather affects people's mood?",
+            sample: "Yes, definitely. On bright, sunny days, people usually feel happier and more energetic to go out. On the other hand, dark and rainy days often make people feel sad, lazy, and sleepy."
+          },
+          {
+            q: "Does air pollution affect the weather?",
+            sample: "Yes, I think so. Air pollution traps heat in the atmosphere, which makes the weather hotter and causes climate change and extreme storms."
+          },
+          {
+            q: "Do you think there is anything that we can do to prevent bad weather?",
+            sample: "We cannot control the weather completely, but we can reduce bad weather in the future by protecting the environment. For example, people can plant more trees, use public transport, and save electricity."
+          }
+        ]
+      },
+      {
+        id: 5,
+        code: "Topic 05",
+        title: "History & Heritage",
+        vnTitle: "Lịch Sử & Di Sản Văn Hóa",
+        gradient: "from-rose-600 via-red-500 to-amber-600",
+        badgeBg: "bg-rose-100 text-rose-700",
+        icon: "fa-landmark",
+        illustration: `
+          <svg viewBox="0 0 220 150" class="w-44 sm:w-52 h-auto animate-float drop-shadow-md">
+            <circle cx="110" cy="75" r="60" fill="rgba(255,255,255,0.16)"/>
+            <!-- Historic Temple / Monument -->
+            <polygon points="110,34 62,62 158,62" fill="#fef08a"/>
+            <rect x="68" y="62" width="84" height="8" fill="#ffffff"/>
+            <rect x="75" y="70" width="10" height="32" fill="#ffffff"/>
+            <rect x="97" y="70" width="10" height="32" fill="#ffffff"/>
+            <rect x="119" y="70" width="10" height="32" fill="#ffffff"/>
+            <rect x="141" y="70" width="10" height="32" fill="#ffffff"/>
+            <rect x="62" y="102" width="96" height="8" rx="2" fill="#fde047"/>
+            <rect x="56" y="110" width="108" height="7" rx="2" fill="#ffffff"/>
+          </svg>
+        `,
+        part1: [
+          {
+            q: "Do you often go on a picnic now?",
+            hints: ["busy with studies", "weekends", "park", "relax and enjoy fresh air"],
+            sample: "Not very often because I am quite busy with my studies during the week. However, when I have free time on weekends, I like going on a picnic in the park with my friends to relax and enjoy the fresh air."
+          },
+          {
+            q: "Would you like to change anything about your home? Why?",
+            hints: ["repaint walls", "brighter color", "green plants", "fresher and more comfortable"],
+            sample: "Yes, I would like to repaint my bedroom walls in a brighter color and add some small green plants. That would make my room look fresher, more modern, and more comfortable for studying."
+          },
+          {
+            q: "Did you like ice-cream when you were younger?",
+            hints: ["loved it", "chocolate and strawberry", "hot summer days"],
+            sample: "Yes, I loved ice cream when I was a child, just like most kids. My favorite flavors were chocolate and strawberry, and I always asked my parents to buy it for me on hot summer days."
+          }
+        ],
+        part2: {
+          prompt: "Describe an interesting historical event",
+          bullets: [
+            "When the event took place",
+            "How you learnt about this era",
+            "What happened",
+            "And explain why you find it interesting"
+          ],
+          outline: [
+            { label: "What & When", text: "The Battle of Dien Bien Phu, took place in 1954 in northwest Vietnam." },
+            { label: "How you learnt", text: "High school history lessons and TV documentaries." },
+            { label: "What happened", text: "Vietnamese army led by General Vo Nguyen Giap defeated the French army after 56 days." },
+            { label: "Why interesting", text: "Crucial milestone, shows bravery, smart strategies, and patriotism -> feel proud." }
+          ],
+          model: "I would like to talk about a very famous historical event in Vietnam, which is the Battle of Dien Bien Phu. This important event took place in 1954 in Dien Bien Phu, a valley in the northwest of Vietnam. I first learned about this battle when I was in high school during my history lessons, and I also watched some documentaries about it on TV. At that time, the Vietnamese army, led by General Vo Nguyen Giap, fought bravely against the strong French army. Even though the French had modern weapons, Vietnamese soldiers used smart strategies and received great support from local people. After 56 days of fighting, Vietnam finally won the battle. This victory was a crucial milestone because it ended French control in Vietnam. I find this event very interesting and meaningful because it shows the strong spirit and patriotism of Vietnamese people. It always makes me feel proud of my country's history."
+        },
+        part3: [
+          {
+            q: "What do you think we can learn by studying events of the past?",
+            sample: "By studying history, we can learn valuable lessons from past mistakes so we don't repeat them. It also helps us understand our culture and appreciate the peaceful life we have today."
+          },
+          {
+            q: "Do you think an area can benefit from having an interesting historic place locally? In what way?",
+            sample: "Yes, definitely. A famous historic place can attract many tourists, which brings more money and creates jobs for local people. It also makes local residents feel proud of their hometown."
+          },
+          {
+            q: "Are there other ways people can learn about history, apart from at school?",
+            sample: "Yes, people can learn about history in many fun ways outside school. For example, they can visit museums, watch historical movies, read books, or watch videos on YouTube."
+          },
+          {
+            q: "How do people in your country feel about protecting historic buildings?",
+            sample: "Most Vietnamese people believe it is very important to protect historic buildings because they are part of our national heritage. Both the government and local communities try to repair and keep these old places clean for visitors."
+          }
+        ]
+      },
+      {
+        id: 6,
+        code: "Topic 06",
+        title: "Rules & Lifestyle",
+        vnTitle: "Quy Định & Lối Sống Hằng Ngày",
+        gradient: "from-violet-600 via-purple-600 to-fuchsia-600",
+        badgeBg: "bg-violet-100 text-violet-700",
+        icon: "fa-scale-balanced",
+        illustration: `
+          <svg viewBox="0 0 220 150" class="w-44 sm:w-52 h-auto animate-float drop-shadow-md">
+            <circle cx="110" cy="75" r="60" fill="rgba(255,255,255,0.16)"/>
+            <!-- Smartphone with No Sign -->
+            <rect x="86" y="34" width="48" height="82" rx="9" fill="#ffffff"/>
+            <rect x="91" y="42" width="38" height="62" rx="4" fill="#f3e8ff"/>
+            <circle cx="110" cy="110" r="3" fill="#cbd5e1"/>
+            <!-- Prohibition Circle -->
+            <circle cx="110" cy="73" r="18" fill="none" stroke="#ef4444" stroke-width="4.5"/>
+            <line x1="97" y1="60" x2="123" y2="86" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>
+        `,
+        part1: [
+          {
+            q: "Do you go running a lot?",
+            hints: ["2–3 times a week", "park near my house", "stay healthy and relax"],
+            sample: "I don't run every day, but I go running about two or three times a week in the park near my house. It is a simple and great way for me to stay healthy and relax after studying."
+          },
+          {
+            q: "What is the farthest distance you’ve traveled by car?",
+            hints: ["about 300 kilometers", "family trip to the beach", "five hours", "mountain views"],
+            sample: "The farthest distance I have traveled by car was about 300 kilometers when my family went on a trip to the beach last summer. The journey took around five hours, and I really enjoyed looking at the beautiful mountain views outside the window."
+          },
+          {
+            q: "Do you like studying geography at school?",
+            hints: ["quite liked it", "different countries, rivers, and weather", "useful when traveling"],
+            sample: "Yes, I quite liked studying geography at school. It helped me learn about different countries, rivers, and weather around the world, which is very useful when I travel."
+          }
+        ],
+        part2: {
+          prompt: "Describe a rule you dislike",
+          bullets: [
+            "What it was",
+            "How others thought about this rule",
+            "Have you ever violated this rule",
+            "Explain why you did not like this rule"
+          ],
+          outline: [
+            { label: "What rule", text: "Students were completely banned from bringing or using mobile phones at high school." },
+            { label: "Others' view", text: "Teachers thought phones distract students; classmates felt it was too strict & inconvenient." },
+            { label: "Violated?", text: "Yes, once texted my mom about picking me up -> teacher saw and took it until end of day." },
+            { label: "Why disliked", text: "Needed phones in emergencies or to look up English words -> should allow during break time." }
+          ],
+          model: "I would like to talk about a school rule that I really disliked when I was in high school. The rule was that students were completely banned from bringing or using mobile phones at school. The school teachers believed that phones would distract students from their lessons. However, most of my classmates and I thought this rule was too strict and inconvenient. I actually violated this rule once when I brought my phone to class to message my mother about picking me up after school. Unfortunately, my teacher saw it and took my phone away until the end of the day. The main reason I disliked this rule was that students sometimes needed their phones in emergencies or to look up new words in English class. Instead of banning phones completely, I think the school should have allowed students to use them during break time."
+        },
+        part3: [
+          {
+            q: "Why is it important to obey law?",
+            sample: "Obeying the law is important because it keeps society safe, fair, and peaceful. Without laws, there would be chaos and crime, and people's rights would not be protected."
+          },
+          {
+            q: "What can parents and teachers do to help children follow the rules?",
+            sample: "First, parents and teachers should set a good example because children often copy adults. Second, instead of just punishing them, adults should explain why the rules are important to keep them safe."
+          },
+          {
+            q: "Apart from rules, what other things are necessary in a school to shape positive habits in a child?",
+            sample: "Besides rules, schools need a friendly environment where teachers encourage and respect students. Also, outdoor activities and teamwork projects help children learn responsibility and good communication skills."
+          }
+        ]
+      },
+      {
+        id: 7,
+        code: "Topic 07",
+        title: "Language & Learning",
+        vnTitle: "Ngôn Ngữ & Phương Pháp Học Tập",
+        gradient: "from-teal-600 via-emerald-500 to-green-500",
+        badgeBg: "bg-teal-100 text-teal-700",
+        icon: "fa-book-open",
+        illustration: `
+          <svg viewBox="0 0 220 150" class="w-44 sm:w-52 h-auto animate-float drop-shadow-md">
+            <circle cx="110" cy="75" r="60" fill="rgba(255,255,255,0.18)"/>
+            <!-- Open Book -->
+            <path d="M58 50 Q84 44 110 54 L110 106 Q84 96 58 102 Z" fill="#ffffff"/>
+            <path d="M162 50 Q136 44 110 54 L110 106 Q136 96 162 102 Z" fill="#f0fdf4"/>
+            <!-- Text lines -->
+            <line x1="68" y1="64" x2="98" y2="62" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+            <line x1="68" y1="74" x2="98" y2="72" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="68" y1="84" x2="92" y2="82" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="122" y1="62" x2="152" y2="64" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+            <line x1="122" y1="72" x2="152" y2="74" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Speech Bubble A-Z -->
+            <rect x="128" y="28" width="44" height="24" rx="12" fill="#fde047"/>
+            <text x="150" y="44" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">A - Z</text>
+          </svg>
+        `,
+        part1: [
+          {
+            q: "Do you like to travel alone or in a group?",
+            hints: ["in a group", "friends or family", "share delicious food", "take nice photos"],
+            sample: "I prefer traveling in a group with my friends or family rather than going alone. Traveling together is much more fun because we can talk, share delicious food, and help each other take nice photos."
+          },
+          {
+            q: "When you visit new places, what do you like to do?",
+            hints: ["local street food", "famous tourist attractions", "take lots of photos"],
+            sample: "When I visit a new place, the first thing I love to do is try the local street food. I also enjoy visiting famous tourist attractions and taking lots of photos to keep memories."
+          },
+          {
+            q: "How often did you attend or have parties when you were a child?",
+            hints: ["a few times a year", "birthday parties", "eat lots of sweets and play fun games"],
+            sample: "When I was a child, I attended parties a few times a year, mostly birthday parties of my classmates and cousins. I always looked forward to them because we could eat lots of sweets and play fun games together."
+          }
+        ],
+        part2: {
+          prompt: "Describe a time you learn a difficult word",
+          bullets: [
+            "What this word is",
+            "Where you read it for the first time",
+            "How you find the meaning for the word",
+            "And explain why you found it difficult to learn"
+          ],
+          outline: [
+            { label: "What word", text: "'Entrepreneur' (người khởi nghiệp / doanh nhân)." },
+            { label: "Where first read", text: "In an online article about successful business people two months ago." },
+            { label: "How found meaning", text: "Looked it up in the Cambridge online dictionary & listened to pronunciation audio." },
+            { label: "Why difficult", text: "Strange spelling with many letters & tricky French pronunciation -> wrote it 10 times." }
+          ],
+          model: "I would like to talk about a difficult English word that I learned recently, which is 'entrepreneur'. It means a person who starts their own business. I first came across this word two months ago while I was reading an online article about successful business people for my English class. At first, I had no idea what it meant, so I looked it up in the Cambridge online dictionary to read its definition and Vietnamese translation. I found this word really hard to learn for two reasons. First, it has a very strange spelling with many letters, so I kept writing it wrong. Second, its pronunciation was tricky for me because it comes from French and has many syllables. To remember it, I listened to the dictionary audio many times and wrote the word ten times in my notebook. Now, I can use it confidently when speaking and writing."
+        },
+        part3: [
+          {
+            q: "Do you think learning songs and poems are a waste of time?",
+            sample: "No, I don't think it is a waste of time at all. Learning songs and poems helps students improve their memory, learn new vocabulary naturally, and understand more about culture and literature."
+          },
+          {
+            q: "How practical is it for young students to learn facts about the world? (e.g., dates in history)",
+            sample: "Knowing basic facts about history and the world is useful because it gives students general knowledge. However, instead of just memorizing boring dates, teachers should explain why those events are important to our life today."
+          },
+          {
+            q: "Are there any new techniques that schoolchildren can use to remember new information more easily?",
+            sample: "Yes, nowadays students can use mind maps, colorful flashcards, or educational apps like Quizlet on their phones. Watching short videos on YouTube also makes learning much more fun and easier to remember."
+          }
+        ]
+      },
+      {
+        id: 8,
+        code: "Topic 08",
+        title: "Childhood & Memories",
+        vnTitle: "Tuổi Thơ & Kỷ Niệm Đáng Nhớ",
+        gradient: "from-pink-500 via-rose-500 to-orange-400",
+        badgeBg: "bg-pink-100 text-pink-700",
+        icon: "fa-gift",
+        illustration: `
+          <svg viewBox="0 0 220 150" class="w-44 sm:w-52 h-auto animate-float drop-shadow-md">
+            <circle cx="110" cy="75" r="60" fill="rgba(255,255,255,0.18)"/>
+            <!-- Cute Teddy Bear -->
+            <circle cx="84" cy="46" r="13" fill="#d97706"/>
+            <circle cx="136" cy="46" r="13" fill="#d97706"/>
+            <circle cx="84" cy="46" r="7" fill="#fcd34d"/>
+            <circle cx="136" cy="46" r="7" fill="#fcd34d"/>
+            <circle cx="110" cy="74" r="32" fill="#d97706"/>
+            <ellipse cx="110" cy="82" rx="14" ry="11" fill="#fde68a"/>
+            <circle cx="99" cy="68" r="3.5" fill="#1e293b"/>
+            <circle cx="121" cy="68" r="3.5" fill="#1e293b"/>
+            <ellipse cx="110" cy="78" rx="4.5" ry="3.5" fill="#78350f"/>
+            <!-- Red Bow Tie -->
+            <polygon points="110,106 94,98 94,114" fill="#ef4444"/>
+            <polygon points="110,106 126,98 126,114" fill="#ef4444"/>
+            <circle cx="110" cy="106" r="4" fill="#b91c1c"/>
+          </svg>
+        `,
+        part1: [
+          {
+            q: "Have you ever got lost?",
+            hints: ["once in a big city", "phone battery died", "asked a friendly local shop owner"],
+            sample: "Yes, I got lost once when I traveled to a big city last year and my phone battery died. Fortunately, I asked a friendly local shop owner for directions, and she helped me find my way back to the hotel."
+          },
+          {
+            q: "Can you read a map when you get lost?",
+            hints: ["Google Maps on smartphone", "big buildings or street names", "right direction"],
+            sample: "Yes, I am quite good at reading maps, especially Google Maps on my smartphone. I usually look for big buildings or street names around me to find the right direction."
+          },
+          {
+            q: "Are there a lot of holidays in your country?",
+            hints: ["Tet holiday, National Day", "time to rest", "visit families or travel together"],
+            sample: "Yes, there are quite a few public holidays in Vietnam, such as Tet holiday, National Day, and Reunification Day. During these holidays, people usually have time to rest, visit their families, or travel together."
+          }
+        ],
+        part2: {
+          prompt: "Describe a special toy you have in your childhood",
+          bullets: [
+            "What it was",
+            "Who gave it to you",
+            "What it looked like",
+            "And explain why it was a special toy for you"
+          ],
+          outline: [
+            { label: "What toy", text: "A brown teddy bear." },
+            { label: "Who gave", text: "A birthday gift from my parents when I turned seven years old." },
+            { label: "Appearance", text: "Medium-sized (40 cm), soft brown fur, made of fabric and cotton, cute red ribbon." },
+            { label: "Why special", text: "Like a best friend, hugged it to sleep every night, made me feel safe." }
+          ],
+          model: "I would like to describe a very special toy from my childhood, which was a brown teddy bear. It was a birthday gift from my parents when I turned seven years old. I still remember how excited I was when I opened the big gift box and saw it inside. The teddy bear was medium-sized, about 40 centimeters tall, and it had very soft brown fur. It was made of soft fabric and cotton, so it was super comfortable to hug, and it also wore a cute red ribbon around its neck. This toy was very special to me because it was like my best friend during my childhood. Whenever my parents were busy at work, I talked to it and played with it in my room. I even hugged it to sleep every night because it made me feel safe. Although I am older now, I still keep that teddy bear carefully on my bookshelf."
+        },
+        part3: [
+          {
+            q: "Are there any changes in children’s toys over time?",
+            sample: "Yes, toys have changed a lot. In the past, children played with simple toys made of wood, paper, or plastic like dolls and toy cars, whereas today many kids prefer electronic toys, video games, and smartphones."
+          },
+          {
+            q: "What are the benefits of playing with toys?",
+            sample: "Playing with toys helps children develop their imagination and creativity. Moreover, when kids share toys and play together, they learn important social skills like teamwork and communication."
+          },
+          {
+            q: "What criteria are important when parents choose toys for their kids?",
+            sample: "First, parents should make sure the toys are safe and made from non-toxic materials. Second, they should choose educational toys that match the child's age and help them learn new skills."
+          },
+          {
+            q: "Is there peer pressure about toys among children?",
+            sample: "Yes, I think there is. When children see their friends at school having new or expensive toys, they often feel jealous and ask their parents to buy the same ones so they don't feel left out."
+          }
+        ]
+      },
+      {
+        id: 9,
+        code: "Topic 09",
+        title: "Games & Brain Teasers",
+        vnTitle: "Trò Chơi Trí Tuệ & Giải Đố",
+        gradient: "from-orange-500 via-amber-500 to-yellow-500",
+        badgeBg: "bg-orange-100 text-orange-700",
+        icon: "fa-puzzle-piece",
+        illustration: `
+          <svg viewBox="0 0 220 150" class="w-44 sm:w-52 h-auto animate-float drop-shadow-md">
+            <circle cx="110" cy="75" r="60" fill="rgba(255,255,255,0.2)"/>
+            <!-- Rubik's Cube Style Grid -->
+            <rect x="74" y="39" width="72" height="72" rx="10" fill="#1e293b"/>
+            <rect x="79" y="44" width="19" height="19" rx="3" fill="#ef4444"/>
+            <rect x="100.5" y="44" width="19" height="19" rx="3" fill="#fde047"/>
+            <rect x="122" y="44" width="19" height="19" rx="3" fill="#3b82f6"/>
+            <rect x="79" y="65.5" width="19" height="19" rx="3" fill="#22c55e"/>
+            <rect x="100.5" y="65.5" width="19" height="19" rx="3" fill="#ffffff"/>
+            <rect x="122" y="65.5" width="19" height="19" rx="3" fill="#f97316"/>
+            <rect x="79" y="87" width="19" height="19" rx="3" fill="#3b82f6"/>
+            <rect x="100.5" y="87" width="19" height="19" rx="3" fill="#ef4444"/>
+            <rect x="122" y="87" width="19" height="19" rx="3" fill="#22c55e"/>
+          </svg>
+        `,
+        part1: [
+          {
+            q: "Do you often go on a picnic now?",
+            hints: ["busy with studies", "weekends", "park", "relax and enjoy fresh air"],
+            sample: "Not very often because I am quite busy with my studies during the week. However, when I have free time on weekends, I like going on a picnic in the park with my friends to relax and enjoy the fresh air."
+          },
+          {
+            q: "Would you like to change anything about your home? Why?",
+            hints: ["repaint bedroom walls", "brighter color", "green plants", "comfortable for studying"],
+            sample: "Yes, I would like to repaint my bedroom walls in a brighter color and add some small green plants. That would make my room look fresher, more modern, and more comfortable for studying."
+          },
+          {
+            q: "What do you do to help you concentrate?",
+            hints: ["quiet place", "use headphones", "turn off notifications"],
+            sample: "To concentrate better, I usually sit in a quiet place like my bedroom or a quiet cafe. I also put on my headphones to block out noise and turn off notifications on my phone so I don't get distracted."
+          }
+        ],
+        part2: {
+          prompt: "Describe a puzzle you enjoy solving",
+          bullets: [
+            "What is the name of the puzzle",
+            "How you came to know about it",
+            "How this puzzle is solved",
+            "And explain why you like this puzzle so much"
+          ],
+          outline: [
+            { label: "Name", text: "Rubik's Cube." },
+            { label: "How you knew", text: "Classmate solved it in 1 minute in secondary school -> learned from YouTube." },
+            { label: "How solved", text: "Twist and turn colored squares until each of the six sides has one color; needs step-by-step formulas." },
+            { label: "Why you like it", text: "Helps me relax, stay away from phone screen, great brain exercise for concentration." }
+          ],
+          model: "I would like to talk about a puzzle that I really enjoy solving, which is the Rubik's Cube. I first learned about this puzzle when I was in secondary school. One of my classmates brought a Rubik's Cube to class and solved it in just one minute, which looked really cool to me. So I bought one and learned how to solve it from YouTube videos. The goal of this puzzle is to twist and turn the small colored squares until each of the six sides has only one color. To solve it, you need patience, good memory, and some simple step-by-step formulas. At first, it was quite confusing, but after practicing for a week, I could finally complete it. I like solving the Rubik's Cube so much because it helps me relax and stay away from my phone screen. It is also a great brain exercise that improves my concentration and patience."
+        },
+        part3: [
+          {
+            q: "Why do parents let their children play puzzles?",
+            sample: "Parents let their children play puzzles because they are great for brain development. Puzzles help kids improve their memory, patience, and problem-solving skills while having fun."
+          },
+          {
+            q: "What kinds of puzzles improve people’s intelligence?",
+            sample: "Logic puzzles like Sudoku or chess are very good for improving critical thinking and planning skills. Meanwhile, word puzzles like crosswords can help people learn more vocabulary and improve their language skills."
+          },
+          {
+            q: "Why are detective stories attractive to people?",
+            sample: "Detective stories are exciting because they have mysteries and unexpected twists that make readers curious. People enjoy guessing who the criminal is before the detective reveals the answer."
+          },
+          {
+            q: "Which do you think is better? A detective movie or its original novel?",
+            sample: "I think the original novel is usually better because it has more details and lets readers use their imagination. However, detective movies are also great if you want quick entertainment with exciting sound and visual effects."
+          }
+        ]
+      },
+      {
+        id: 10,
+        code: "Topic 10",
+        title: "Customer Service & Shopping",
+        vnTitle: "Dịch Vụ Khách Hàng & Mua Sắm",
+        gradient: "from-cyan-600 via-teal-600 to-indigo-600",
+        badgeBg: "bg-cyan-100 text-cyan-700",
+        icon: "fa-headset",
+        illustration: `
+          <svg viewBox="0 0 220 150" class="w-44 sm:w-52 h-auto animate-float drop-shadow-md">
+            <circle cx="110" cy="75" r="60" fill="rgba(255,255,255,0.16)"/>
+            <!-- Headphones -->
+            <path d="M74 82 A36 36 0 0 1 146 82" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+            <rect x="65" y="74" width="16" height="30" rx="8" fill="#fde047"/>
+            <rect x="139" y="74" width="16" height="30" rx="8" fill="#fde047"/>
+            <!-- Star Rating Badge -->
+            <rect x="82" y="42" width="56" height="22" rx="11" fill="#ffffff"/>
+            <text x="110" y="57" text-anchor="middle" font-size="12" fill="#f59e0b">★★★★★</text>
+          </svg>
+        `,
+        part1: [
+          {
+            q: "What kind of food do you like to eat for barbecue?",
+            hints: ["grilled beef, pork belly", "fresh seafood (shrimp and squid)", "mushrooms and corn"],
+            sample: "For a barbecue, I really love eating grilled beef, pork belly, and fresh seafood like shrimp and squid. I also like grilling vegetables such as mushrooms and corn because they taste sweet and delicious."
+          },
+          {
+            q: "Would you like to have a barbecue with your family or your friends?",
+            hints: ["prefer with friends", "lively and relaxed atmosphere", "cook, laugh, and chat"],
+            sample: "I enjoy having a barbecue with both, but I prefer doing it with my friends. When we gather around the grill, the atmosphere is very lively and relaxed, and we can cook, laugh, and chat for hours."
+          },
+          {
+            q: "Where do people in your country go for a picnic?",
+            hints: ["large public parks, lakesides", "green camping areas", "fresh air and trees"],
+            sample: "In Vietnam, people usually go to large public parks, lakesides, or green camping areas just outside the city for a picnic. These places have fresh air, lots of trees, and plenty of space for children to play."
+          }
+        ],
+        part2: {
+          prompt: "Describe a time when you made a complaint and were satisfied with the result",
+          bullets: [
+            "When it happened",
+            "Who you complained it to",
+            "What you complained about",
+            "And explain why you were happy with the result"
+          ],
+          outline: [
+            { label: "When", text: "About two months ago when I ordered wireless headphones online." },
+            { label: "What complained", text: "The left side of the headphones did not work at all." },
+            { label: "Who complained to", text: "Called customer service hotline -> polite and helpful staff." },
+            { label: "Why happy", text: "Apologized, sent free brand-new replacement next day + 20% discount voucher." }
+          ],
+          model: "I would like to talk about a time when I made a complaint about an online order and was very satisfied with the result. This happened about two months ago when I bought a pair of wireless headphones from an online store. When the package arrived, I opened it and tested the headphones, but the left side did not work at all. I felt quite disappointed because I needed them for my online English classes. Immediately, I called the store's customer service hotline to report the problem. The staff member who answered my call was very polite, patient, and helpful. She apologized for the mistake and promised to send me a brand-new pair for free the very next day. They also gave me a 20% discount voucher for my next order as an apology. I was really happy with this result because they solved my problem quickly and respected their customers."
+        },
+        part3: [
+          {
+            q: "What is the best way to make a complaint?",
+            sample: "I think the best way is to stay calm, be polite, and explain the problem clearly to the manager or customer service. If you shout or get angry, it is much harder to solve the issue."
+          },
+          {
+            q: "Is it important for companies to deal with complaints from customers?",
+            sample: "Yes, it is extremely important. Handling complaints well helps companies keep their customers happy and trust the brand. Also, customer feedback helps businesses find their mistakes and improve their products."
+          },
+          {
+            q: "Do young people or old people complain more?",
+            sample: "I think young people complain more, especially online, because they often shop on the internet and easily leave bad reviews if they are unhappy. Older people are usually more patient and prefer talking directly if there is a problem."
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let currentTopicIndex = 0;
+    let currentTab = 'part1';
+    let visitedTopics = new Set([1]);
+    let searchQuery = '';
+
+    // Timer State for Part 2
+    let timerInterval = null;
+    let timerSecondsLeft = 0;
+    let timerTotalSeconds = 0;
+    let timerModeLabel = '';
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTopicNav();
+      renderCurrentTopic();
+    });
+
+    // =========================================================================
+    // RENDER SIDEBAR NAVIGATION
+    // =========================================================================
+    function renderTopicNav() {
+      const nav = document.getElementById('topicNav');
+      const filtered = topicsData.filter(t =>
+        t.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        t.vnTitle.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        t.code.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+
+      if (filtered.length === 0) {
+        nav.innerHTML = `<div class="text-center py-6 text-xs text-slate-400 w-full">Không tìm thấy chủ đề phù hợp</div>`;
+        return;
+      }
+
+      nav.innerHTML = filtered.map(topic => {
+        const isActive = topicsData[currentTopicIndex].id === topic.id;
+        const isVisited = visitedTopics.has(topic.id);
+
+        return `
+          <button
+            onclick="selectTopic(${topic.id - 1})"
+            class="flex-shrink-0 lg:w-full text-left p-2.5 lg:p-3 rounded-2xl transition-all flex items-center gap-3 border ${
+              isActive
+                ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-100'
+                : 'bg-slate-50/70 hover:bg-indigo-50/60 text-slate-700 border-slate-200/60'
+            }"
+          >
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 ${
+              isActive ? 'bg-white/20 text-white' : topic.badgeBg
+            }">
+              <i class="fa-solid ${topic.icon} text-sm"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider ${isActive ? 'text-indigo-100' : 'text-slate-400'}">
+                  ${topic.code}
+                </span>
+                ${isVisited && !isActive ? '<i class="fa-solid fa-circle-check text-teal-500 text-xs" title="Đã xem"></i>' : ''}
+              </div>
+              <p class="text-xs sm:text-sm font-bold truncate">${topic.title}</p>
+              <p class="text-[11px] truncate hidden lg:block ${isActive ? 'text-indigo-100' : 'text-slate-500'}">${topic.vnTitle}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('progressBadge').textContent = `Đã xem: ${visitedTopics.size}/10`;
+    }
+
+    function filterTopics(val) {
+      searchQuery = val.trim();
+      renderTopicNav();
+    }
+
+    function selectTopic(index) {
+      stopTimer();
+      currentTopicIndex = index;
+      visitedTopics.add(topicsData[index].id);
+      renderTopicNav();
+      renderCurrentTopic();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigateTopic(step) {
+      const next = currentTopicIndex + step;
+      if (next >= 0 && next < topicsData.length) {
+        selectTopic(next);
+      }
+    }
+
+    function pickRandomTopic() {
+      let randomIdx = Math.floor(Math.random() * topicsData.length);
+      if (randomIdx === currentTopicIndex && topicsData.length > 1) {
+        randomIdx = (randomIdx + 1) % topicsData.length;
+      }
+      selectTopic(randomIdx);
+      showToast(`Đã chọn ngẫu nhiên: ${topicsData[randomIdx].code} – ${topicsData[randomIdx].title}`);
+    }
+
+    // =========================================================================
+    // RENDER HERO BANNER & ACTIVE PART TAB
+    // =========================================================================
+    function renderCurrentTopic() {
+      const topic = topicsData[currentTopicIndex];
+
+      // 1. Render Illustrated Hero Banner
+      const banner = document.getElementById('topicBanner');
+      banner.innerHTML = `
+        <div class="bg-gradient-to-r ${topic.gradient} p-6 sm:p-8 text-white relative overflow-hidden">
+          <!-- Decorative circles -->
+          <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-white/10 pointer-events-none"></div>
+          <div class="absolute left-1/3 -bottom-16 w-52 h-52 rounded-full bg-black/5 pointer-events-none"></div>
+
+          <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="text-center sm:text-left">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-bold uppercase tracking-wider mb-3">
+                <i class="fa-solid ${topic.icon}"></i>
+                ${topic.code} • Band 5.5 Practice
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-1.5">
+                ${topic.title}
+              </h2>
+              <p class="text-white/90 text-sm sm:text-base font-medium mb-4">
+                ${topic.vnTitle}
+              </p>
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs font-semibold">
+                <span class="px-2.5 py-1 rounded-lg bg-black/15">3 câu Part 1</span>
+                <span class="px-2.5 py-1 rounded-lg bg-black/15">1 thẻ Cue Card Part 2</span>
+                <span class="px-2.5 py-1 rounded-lg bg-black/15">${topic.part3.length} câu Part 3</span>
+              </div>
+            </div>
+
+            <!-- Custom Inline SVG Illustration -->
+            <div class="flex-shrink-0">
+              ${topic.illustration}
+            </div>
+          </div>
+        </div>
+      `;
+
+      // 2. Update Bottom Pagination Controls
+      document.getElementById('prevTopicBtn').disabled = currentTopicIndex === 0;
+      document.getElementById('nextTopicBtn').disabled = currentTopicIndex === topicsData.length - 1;
+      document.getElementById('bottomPageIndicator').textContent = `${topic.code} / 10`;
+
+      // 3. Render Tab Content
+      renderTabContent();
+    }
+
+    function switchTab(tabName) {
+      if (tabName !== 'part2') {
+        stopTimer();
+      }
+      currentTab = tabName;
+
+      // Update Tab Button Styles
+      ['part1', 'part2', 'part3'].forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabName) {
+          btn.className = 'tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-indigo-600 text-white shadow-sm';
+        } else {
+          btn.className = 'tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100';
+        }
+      });
+
+      renderTabContent();
+    }
+
+    function renderTabContent() {
+      const topic = topicsData[currentTopicIndex];
+      const container = document.getElementById('partContent');
+
+      // Re-trigger animation
+      container.classList.remove('animate-fade-up');
+      void container.offsetWidth;
+      container.classList.add('animate-fade-up');
+
+      if (currentTab === 'part1') {
+        container.innerHTML = renderPart1(topic);
+      } else if (currentTab === 'part2') {
+        container.innerHTML = renderPart2(topic);
+      } else {
+        container.innerHTML = renderPart3(topic);
+      }
+    }
+
+    // =========================================================================
+    // PART 1 VIEW
+    // =========================================================================
+    function renderPart1(topic) {
+      return `
+        <div class="mb-4 flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">Part 1: Câu Hỏi Khởi Động</h3>
+            <p class="text-xs sm:text-sm text-slate-500">Tập trả lời tự nhiên trong 2–3 câu trước khi bấm xem gợi ý mẫu.</p>
+          </div>
+          <button
+            onclick="toggleAllSamples('p1')"
+            class="text-xs font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50 px-3 py-1.5 rounded-xl transition"
+          >
+            Hiện / Ẩn tất cả mẫu
+          </button>
+        </div>
+
+        <div class="space-y-4">
+          ${topic.part1.map((item, idx) => `
+            <div class="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6 shadow-sm hover:border-indigo-200 transition">
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div class="flex items-start gap-3">
+                  <span class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 font-extrabold text-sm flex items-center justify-center flex-shrink-0 mt-0.5">
+                    Q${idx + 1}
+                  </span>
+                  <h4 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                    ${item.q}
+                  </h4>
+                </div>
+              </div>
+
+              <!-- Vocabulary Hints -->
+              <div class="ml-11 mb-4">
+                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1.5">
+                  <i class="fa-solid fa-key text-amber-500 mr-1"></i> Từ khóa gợi ý:
+                </span>
+                <div class="flex flex-wrap gap-1.5">
+                  ${item.hints.map(hint => `
+                    <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200/70 text-xs font-medium">
+                      ${hint}
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Toggle Button -->
+              <div class="ml-11 flex flex-wrap items-center gap-2">
+                <button
+                  onclick="toggleBox('p1-sample-${idx}', this)"
+                  class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-xs font-bold transition flex items-center gap-1.5"
+                >
+                  <i class="fa-solid fa-eye"></i>
+                  <span>Xem câu trả lời mẫu (Band 5.5)</span>
+                </button>
+              </div>
+
+              <!-- Sample Answer Box (Hidden by default) -->
+              <div id="p1-sample-${idx}" class="p1-sample-box hidden ml-11 mt-3 p-4 rounded-2xl bg-gradient-to-r from-indigo-50/90 to-teal-50/70 border border-indigo-100 relative">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">
+                    Gợi ý trả lời (2–3 câu chuẩn 5.5)
+                  </span>
+                  <div class="flex items-center gap-3">
+                    <button
+                      onclick="practiceSentence(\`${item.sample.replace(/`/g, '\\`').replace(/"/g, '&quot;')}\`)"
+                      class="text-xs text-teal-600 hover:text-teal-800 font-bold flex items-center gap-1"
+                      title="Đưa câu này xuống phòng chấm phát âm"
+                    >
+                      <i class="fa-solid fa-microphone"></i> Chấm phát âm
+                    </button>
+                    <button
+                      onclick="copyText(\`${item.sample.replace(/"/g, '&quot;')}\`)"
+                      class="text-xs text-slate-500 hover:text-indigo-600 font-semibold flex items-center gap-1"
+                      title="Sao chép đoạn văn"
+                    >
+                      <i class="fa-regular fa-copy"></i> Copy
+                    </button>
+                  </div>
+                </div>
+                <p class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+                  "${item.sample}"
+                </p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // PART 2 VIEW (CUE CARD + INTERACTIVE TIMER + OUTLINE + MODEL ANSWER)
+    // =========================================================================
+    function renderPart2(topic) {
+      return `
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <!-- Left Column: Cue Card & Timer -->
+          <div class="xl:col-span-5 space-y-5">
+            <!-- Physical Cue Card Design -->
+            <div class="bg-gradient-to-br from-amber-50 via-orange-50/70 to-yellow-50 rounded-3xl border-2 border-amber-200/90 p-6 shadow-sm relative overflow-hidden">
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-amber-500 text-white text-xs font-extrabold uppercase tracking-wider shadow-sm">
+                  <i class="fa-solid fa-note-sticky mr-1"></i> Cue Card
+                </span>
+                <span class="text-xs font-bold text-amber-800/70">Nói 1 – 2 phút (8–10 câu)</span>
+              </div>
+
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-3 leading-snug">
+                ${topic.part2.prompt}
+              </h3>
+
+              <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+                You should say:
+              </p>
+
+              <ul class="space-y-2 text-sm sm:text-base text-slate-800 font-medium">
+                ${topic.part2.bullets.map(b => `
+                  <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-dot text-amber-500 text-xs mt-1.5"></i>
+                    <span>${b}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <!-- Interactive Practice Timer Card -->
+            <div class="bg-white rounded-3xl border border-slate-200/80 p-5 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                  <i class="fa-solid fa-stopwatch text-indigo-600 text-sm"></i>
+                  Đồng hồ bấm giờ luyện tập
+                </span>
+                <span id="timerStatusBadge" class="text-xs font-bold text-slate-400">Sẵn sàng</span>
+              </div>
+
+              <!-- Digital Clock Display -->
+              <div class="bg-slate-900 text-white rounded-2xl p-4 text-center mb-3">
+                <div id="timerDisplay" class="text-3xl sm:text-4xl font-extrabold tracking-widest font-mono text-teal-400">
+                  02:00
+                </div>
+                <div class="w-full bg-slate-700 h-2 rounded-full mt-3 overflow-hidden">
+                  <div id="timerProgressBar" class="bg-gradient-to-r from-teal-400 to-indigo-400 h-full w-full transition-all duration-500"></div>
+                </div>
+              </div>
+
+              <!-- Timer Control Buttons -->
+              <div class="grid grid-cols-3 gap-2">
+                <button
+                  onclick="startTimer(60, 'Chuẩn bị ý tưởng (1 phút)')"
+                  class="py-2.5 px-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs transition flex flex-col items-center justify-center gap-0.5"
+                >
+                  <span><i class="fa-solid fa-pen-to-square mr-1"></i>1 Phút</span>
+                  <span class="text-[10px] font-normal opacity-80">Chuẩn bị</span>
+                </button>
+
+                <button
+                  onclick="startTimer(120, 'Luyện nói liên tục (2 phút)')"
+                  class="py-2.5 px-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition flex flex-col items-center justify-center gap-0.5 shadow-sm"
+                >
+                  <span><i class="fa-solid fa-microphone mr-1"></i>2 Phút</span>
+                  <span class="text-[10px] font-normal opacity-90">Bắt đầu nói</span>
+                </button>
+
+                <button
+                  onclick="stopTimer(true)"
+                  class="py-2.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition flex flex-col items-center justify-center gap-0.5"
+                >
+                  <span><i class="fa-solid fa-rotate-left mr-1"></i>Dừng</span>
+                  <span class="text-[10px] font-normal opacity-80">Đặt lại</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Brainstorming Outline & Band 5.5 Model Story -->
+          <div class="xl:col-span-7 space-y-5">
+            <!-- Structured Idea Outline -->
+            <div class="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6 shadow-sm">
+              <h4 class="text-base font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+                <span class="w-8 h-8 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-sm">
+                  <i class="fa-solid fa-sitemap"></i>
+                </span>
+                Khung Dàn Ý Nhanh (Ghi chú trong 1 phút)
+              </h4>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${topic.part2.outline.map(item => `
+                  <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-teal-600 block mb-1">
+                      ${item.label}
+                    </span>
+                    <p class="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">
+                      ${item.text}
+                    </p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Toggleable Model Answer -->
+            <div class="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm">
+                    <i class="fa-solid fa-book-open-reader"></i>
+                  </span>
+                  <div>
+                    <h4 class="text-base font-extrabold text-slate-900">Bài Nói Mẫu Hoàn Chỉnh (Band 5.5)</h4>
+                    <p class="text-xs text-slate-500">Độ dài 9 câu mạch lạc, từ vựng tự nhiên dễ áp dụng</p>
+                  </div>
+                </div>
+
+                <button
+                  onclick="toggleBox('part2-model-box', this)"
+                  class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm"
+                >
+                  <i class="fa-solid fa-eye"></i>
+                  <span>Hiện bài mẫu</span>
+                </button>
+              </div>
+
+              <div id="part2-model-box" class="hidden mt-4 p-5 rounded-2xl bg-gradient-to-br from-indigo-50/80 via-white to-teal-50/60 border border-indigo-100">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold text-indigo-600">Đọc to thành tiếng để luyện ngữ điệu:</span>
+                  <div class="flex items-center gap-2">
+                    <button
+                      onclick="practiceSentence(\`${topic.part2.model.replace(/`/g, '\\`').replace(/"/g, '&quot;')}\`)"
+                      class="text-xs font-bold text-teal-700 hover:text-teal-900 flex items-center gap-1 bg-teal-50 px-2.5 py-1 rounded-lg border border-teal-200"
+                    >
+                      <i class="fa-solid fa-microphone"></i> Chấm phát âm bài này
+                    </button>
+                    <button
+                      onclick="copyText(\`${topic.part2.model.replace(/"/g, '&quot;')}\`)"
+                      class="text-xs font-bold text-slate-600 hover:text-indigo-600 flex items-center gap-1 bg-white px-2.5 py-1 rounded-lg border border-slate-200"
+                    >
+                      <i class="fa-regular fa-copy"></i> Sao chép bài
+                    </button>
+                  </div>
+                </div>
+                <p class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+                  "${topic.part2.model}"
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // PART 3 VIEW
+    // =========================================================================
+    function renderPart3(topic) {
+      return `
+        <div class="mb-4 flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">Part 3: Câu Hỏi Thảo Luận Mở Rộng</h3>
+            <p class="text-xs sm:text-sm text-slate-500">Trả lời ngắn gọn, rõ quan điểm trong 2–3 câu kèm ví dụ hoặc giải thích.</p>
+          </div>
+          <button
+            onclick="toggleAllSamples('p3')"
+            class="text-xs font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50 px-3 py-1.5 rounded-xl transition"
+          >
+            Hiện / Ẩn tất cả mẫu
+          </button>
+        </div>
+
+        <div class="space-y-4">
+          ${topic.part3.map((item, idx) => `
+            <div class="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6 shadow-sm hover:border-teal-200 transition">
+              <div class="flex items-start gap-3 mb-3">
+                <span class="w-8 h-8 rounded-xl bg-teal-100 text-teal-700 font-extrabold text-sm flex items-center justify-center flex-shrink-0 mt-0.5">
+                  D${idx + 1}
+                </span>
+                <h4 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                  ${item.q}
+                </h4>
+              </div>
+
+              <div class="ml-11">
+                <button
+                  onclick="toggleBox('p3-sample-${idx}', this)"
+                  class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-teal-600 hover:text-white text-slate-700 text-xs font-bold transition flex items-center gap-1.5"
+                >
+                  <i class="fa-solid fa-eye"></i>
+                  <span>Xem gợi ý trả lời (Band 5.5)</span>
+                </button>
+              </div>
+
+              <div id="p3-sample-${idx}" class="p3-sample-box hidden ml-11 mt-3 p-4 rounded-2xl bg-gradient-to-r from-teal-50/90 to-indigo-50/70 border border-teal-100">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700">
+                    Gợi ý thảo luận (2–3 câu rõ ý)
+                  </span>
+                  <div class="flex items-center gap-3">
+                    <button
+                      onclick="practiceSentence(\`${item.sample.replace(/`/g, '\\`').replace(/"/g, '&quot;')}\`)"
+                      class="text-xs text-teal-700 hover:text-teal-900 font-bold flex items-center gap-1"
+                    >
+                      <i class="fa-solid fa-microphone"></i> Chấm phát âm
+                    </button>
+                    <button
+                      onclick="copyText(\`${item.sample.replace(/"/g, '&quot;')}\`)"
+                      class="text-xs text-slate-500 hover:text-teal-700 font-semibold flex items-center gap-1"
+                    >
+                      <i class="fa-regular fa-copy"></i> Copy
+                    </button>
+                  </div>
+                </div>
+                <p class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+                  "${item.sample}"
+                </p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // INTERACTIVE HELPERS (TOGGLE SAMPLES, TIMER, COPY, MODAL)
+    // =========================================================================
+    function toggleBox(elementId, btnElement) {
+      const box = document.getElementById(elementId);
+      if (!box) return;
+      const isHidden = box.classList.contains('hidden');
+      if (isHidden) {
+        box.classList.remove('hidden');
+        if (btnElement) {
+          btnElement.innerHTML = `<i class="fa-solid fa-eye-slash"></i><span>Ẩn gợi ý</span>`;
+        }
+      } else {
+        box.classList.add('hidden');
+        if (btnElement) {
+          btnElement.innerHTML = `<i class="fa-solid fa-eye"></i><span>Xem gợi ý</span>`;
+        }
+      }
+    }
+
+    function toggleAllSamples(prefix) {
+      const boxes = document.querySelectorAll(`.${prefix}-sample-box`);
+      const anyHidden = Array.from(boxes).some(b => b.classList.contains('hidden'));
+      boxes.forEach(box => {
+        if (anyHidden) {
+          box.classList.remove('hidden');
+        } else {
+          box.classList.add('hidden');
+        }
+      });
+    }
+
+    // Timer Logic for Part 2
+    function startTimer(seconds, label) {
+      stopTimer(false);
+      timerSecondsLeft = seconds;
+      timerTotalSeconds = seconds;
+      timerModeLabel = label;
+
+      const statusBadge = document.getElementById('timerStatusBadge');
+      if (statusBadge) {
+        statusBadge.textContent = label;
+        statusBadge.className = 'text-xs font-bold text-indigo-600';
+      }
+
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        timerSecondsLeft--;
+        updateTimerUI();
+
+        if (timerSecondsLeft <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          if (statusBadge) {
+            statusBadge.textContent = 'Hết giờ!';
+            statusBadge.className = 'text-xs font-bold text-rose-600';
+          }
+          playGentleChime();
+          showToast(`Hết thời gian: ${label}!`);
+        }
+      }, 1000);
+    }
+
+    function stopTimer(resetDisplay = false) {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      if (resetDisplay) {
+        const display = document.getElementById('timerDisplay');
+        const bar = document.getElementById('timerProgressBar');
+        const statusBadge = document.getElementById('timerStatusBadge');
+        if (display) {
+          display.textContent = '02:00';
+          display.className = 'text-3xl sm:text-4xl font-extrabold tracking-widest font-mono text-teal-400';
+        }
+        if (bar) bar.style.width = '100%';
+        if (statusBadge) {
+          statusBadge.textContent = 'Sẵn sàng';
+          statusBadge.className = 'text-xs font-bold text-slate-400';
+        }
+      }
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById('timerDisplay');
+      const bar = document.getElementById('timerProgressBar');
+      if (!display || !bar) return;
+
+      const mins = Math.floor(timerSecondsLeft / 60);
+      const secs = timerSecondsLeft % 60;
+      display.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+      const pct = Math.max(0, (timerSecondsLeft / timerTotalSeconds) * 100);
+      bar.style.width = `${pct}%`;
+
+      if (timerSecondsLeft <= 10) {
+        display.className = 'text-3xl sm:text-4xl font-extrabold tracking-widest font-mono text-rose-400 animate-pulse';
+      } else {
+        display.className = 'text-3xl sm:text-4xl font-extrabold tracking-widest font-mono text-teal-400';
+      }
+    }
+
+    // Gentle Web Audio API Chime when timer ends (no external audio URL needed)
+    function playGentleChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.25); // A5
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.6);
+      } catch (e) {
+        // Ignore audio errors if browser blocks autoplay
+      }
+    }
+
+    // Copy to clipboard using execCommand fallback for iFrame safety
+    function copyText(text) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast('Đã sao chép câu mẫu vào bộ nhớ tạm!');
+      } catch (err) {
+        showToast('Không thể sao chép tự động, vui lòng bôi đen văn bản.');
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      toastText.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    function openGuideModal() {
+      const modal = document.getElementById('guideModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeGuideModal() {
+      const modal = document.getElementById('guideModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // FASTAPI PRONUNCIATION ASSESSMENT INTEGRATION
+    // =========================================================================
+    const API_BASE = window.location.protocol === 'file:' ? 'http://127.0.0.1:8000' : '';
+    let currentAudioBlob = null;
+    let currentAudioName = 'recording.wav';
+    let currentAudioObjectUrl = null;
+    let isRecording = false;
+    let recStream = null;
+    let recAudioCtx = null;
+    let recProcessor = null;
+    let recChunks = [];
+    let recSampleRate = 16000;
+    let recTimerInterval = null;
+    let recSeconds = 0;
+    const sessionHistory = [];
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function scrollToStudio() {
+      const el = document.getElementById('pronunciationStudio');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function practiceSentence(text) {
+      const input = document.getElementById('referenceTextInput');
+      if (input) {
+        input.value = text;
+        updateAssessmentModeBadge();
+      }
+      scrollToStudio();
+      showToast('Đã đưa câu mẫu vào Phòng chấm phát âm!');
+    }
+
+    function clearReferenceText() {
+      const input = document.getElementById('referenceTextInput');
+      if (input) {
+        input.value = '';
+        updateAssessmentModeBadge();
+      }
+    }
+
+    function updateAssessmentModeBadge() {
+      const input = document.getElementById('referenceTextInput');
+      const badge = document.getElementById('assessmentModeBadge');
+      if (!input || !badge) return;
+      if (input.value.trim().length > 0) {
+        badge.textContent = 'Chế độ: Đọc theo mẫu (Guided Reading)';
+        badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200';
+      } else {
+        badge.textContent = 'Chế độ: Nói tự do (Free Speech)';
+        badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200';
+      }
+    }
+
+    async function checkApiHealth() {
+      const badge = document.getElementById('apiStatusBadge');
+      const select = document.getElementById('modelSelect');
+      try {
+        const resp = await fetch(`${API_BASE}/api/health`);
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+
+        if (select && Array.isArray(data.available_models) && data.available_models.length > 0) {
+          select.innerHTML = data.available_models.map(m =>
+            `<option value="${escapeHtml(m)}" class="text-slate-900" ${m === data.default_model_run ? 'selected' : ''}>${escapeHtml(m)}</option>`
+          ).join('');
+        }
+
+        const cudaReady = data.device_info && data.device_info.cuda_available;
+        const deviceLabel = cudaReady ? 'GPU CUDA' : 'CPU';
+        if (badge) {
+          badge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>API Sẵn sàng (${deviceLabel})</span>`;
+        }
+      } catch (err) {
+        if (badge) {
+          badge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200';
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span><span>Chưa kết nối API</span>`;
+        }
+      }
+    }
+
+    function setActiveAudio(blob, filename) {
+      currentAudioBlob = blob;
+      currentAudioName = filename;
+      if (currentAudioObjectUrl) {
+        URL.revokeObjectURL(currentAudioObjectUrl);
+      }
+      currentAudioObjectUrl = URL.createObjectURL(blob);
+
+      const preview = document.getElementById('audioPreview');
+      const readyBar = document.getElementById('audioReadyBar');
+      const fileBadge = document.getElementById('selectedFileBadge');
+      if (preview) preview.src = currentAudioObjectUrl;
+      if (readyBar) readyBar.classList.remove('hidden');
+      if (fileBadge) fileBadge.textContent = filename;
+      hideApiError();
+    }
+
+    function handleAudioFileSelected(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      setActiveAudio(file, file.name);
+      showToast(`Đã chọn file: ${file.name}`);
+    }
+
+    async function toggleRecording() {
+      if (isRecording) {
+        stopRecording();
+      } else {
+        await startRecording();
+      }
+    }
+
+    async function startRecording() {
+      const btn = document.getElementById('recToggleBtn');
+      const timerEl = document.getElementById('recTimer');
+      hideApiError();
+      try {
+        recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        recSampleRate = recAudioCtx.sampleRate;
+        const source = recAudioCtx.createMediaStreamSource(recStream);
+        recProcessor = recAudioCtx.createScriptProcessor(4096, 1, 1);
+        recChunks = [];
+
+        recProcessor.onaudioprocess = (e) => {
+          if (!isRecording) return;
+          const channelData = e.inputBuffer.getChannelData(0);
+          recChunks.push(new Float32Array(channelData));
+        };
+
+        source.connect(recProcessor);
+        recProcessor.connect(recAudioCtx.destination);
+        isRecording = true;
+
+        recSeconds = 0;
+        if (timerEl) timerEl.textContent = '00:00';
+        recTimerInterval = setInterval(() => {
+          recSeconds += 1;
+          const m = String(Math.floor(recSeconds / 60)).padStart(2, '0');
+          const s = String(recSeconds % 60).padStart(2, '0');
+          if (timerEl) timerEl.textContent = `${m}:${s}`;
+        }, 1000);
+
+        if (btn) {
+          btn.className = 'flex-1 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 shadow-sm animate-pulse';
+          btn.innerHTML = '<i class="fa-solid fa-stop"></i><span>Dừng ghi âm</span>';
+        }
+      } catch (err) {
+        showApiError('Không thể truy cập micro. Vui lòng cấp quyền micro cho trình duyệt hoặc tải lên file audio.');
+      }
+    }
+
+    function stopRecording() {
+      isRecording = false;
+      clearInterval(recTimerInterval);
+
+      if (recProcessor) {
+        recProcessor.disconnect();
+        recProcessor = null;
+      }
+      if (recStream) {
+        recStream.getTracks().forEach(t => t.stop());
+        recStream = null;
+      }
+
+      const btn = document.getElementById('recToggleBtn');
+      if (btn) {
+        btn.className = 'flex-1 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 shadow-sm';
+        btn.innerHTML = '<i class="fa-solid fa-circle-dot"></i><span>Ghi âm lại</span>';
+      }
+
+      if (recChunks.length > 0) {
+        const merged = mergeFloat32Arrays(recChunks);
+        const downsampled = downsampleBuffer(merged, recSampleRate, 16000);
+        const wavBlob = encodeWav16Bit(downsampled, 16000);
+        const stamp = new Date().toISOString().slice(11, 19).replace(/:/g, '');
+        setActiveAudio(wavBlob, `mic_recording_${stamp}.wav`);
+        showToast('Đã hoàn tất ghi âm WAV 16kHz!');
+      }
+
+      if (recAudioCtx) {
+        recAudioCtx.close().catch(() => {});
+        recAudioCtx = null;
+      }
+    }
+
+    function mergeFloat32Arrays(arrays) {
+      const totalLength = arrays.reduce((sum, arr) => sum + arr.length, 0);
+      const result = new Float32Array(totalLength);
+      let offset = 0;
+      for (const arr of arrays) {
+        result.set(arr, offset);
+        offset += arr.length;
+      }
+      return result;
+    }
+
+    function downsampleBuffer(buffer, inputRate, outputRate) {
+      if (outputRate === inputRate) return buffer;
+      const ratio = inputRate / outputRate;
+      const newLength = Math.round(buffer.length / ratio);
+      const result = new Float32Array(newLength);
+      let offsetResult = 0;
+      let offsetBuffer = 0;
+      while (offsetResult < result.length) {
+        const nextOffsetBuffer = Math.round((offsetResult + 1) * ratio);
+        let accum = 0;
+        let count = 0;
+        for (let i = offsetBuffer; i < nextOffsetBuffer && i < buffer.length; i++) {
+          accum += buffer[i];
+          count++;
+        }
+        result[offsetResult] = count > 0 ? accum / count : 0;
+        offsetResult++;
+        offsetBuffer = nextOffsetBuffer;
+      }
+      return result;
+    }
+
+    function encodeWav16Bit(samples, sampleRate) {
+      const buffer = new ArrayBuffer(44 + samples.length * 2);
+      const view = new DataView(buffer);
+      const writeString = (offset, str) => {
+        for (let i = 0; i < str.length; i++) {
+          view.setUint8(offset + i, str.charCodeAt(i));
+        }
+      };
+      writeString(0, 'RIFF');
+      view.setUint32(4, 36 + samples.length * 2, true);
+      writeString(8, 'WAVE');
+      writeString(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeString(36, 'data');
+      view.setUint32(40, samples.length * 2, true);
+
+      let offset = 44;
+      for (let i = 0; i < samples.length; i++) {
+        const s = Math.max(-1, Math.min(1, samples[i]));
+        view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+        offset += 2;
+      }
+      return new Blob([view], { type: 'audio/wav' });
+    }
+
+    function showApiError(message) {
+      const box = document.getElementById('apiErrorBox');
+      const txt = document.getElementById('apiErrorText');
+      if (txt) txt.textContent = message;
+      if (box) box.classList.remove('hidden');
+    }
+
+    function hideApiError() {
+      const box = document.getElementById('apiErrorBox');
+      if (box) box.classList.add('hidden');
+    }
+
+    async function submitPronunciationAnalysis() {
+      if (!currentAudioBlob) {
+        showApiError('Vui lòng ghi âm hoặc chọn file audio trước khi chấm điểm.');
+        return;
+      }
+      const btn = document.getElementById('analyzeBtn');
+      const refText = (document.getElementById('referenceTextInput')?.value || '').trim();
+      const modelRun = document.getElementById('modelSelect')?.value || 'stage2_w2v2_tstcc_finetune';
+
+      hideApiError();
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Đang phân tích...</span>';
+      }
+
+      try {
+        const formData = new FormData();
+        formData.append('file', currentAudioBlob, currentAudioName);
+        if (refText.length > 0) {
+          formData.append('reference_text', refText);
+        }
+        formData.append('model_run', modelRun);
+
+        const resp = await fetch(`${API_BASE}/api/predict`, {
+          method: 'POST',
+          body: formData,
+        });
+
+        const payload = await resp.json();
+        if (!resp.ok) {
+          throw new Error(payload.detail || `Lỗi máy chủ (${resp.status})`);
+        }
+
+        renderAssessmentResult(payload);
+        sessionHistory.unshift(payload);
+        renderSessionHistory();
+        showToast('Đã hoàn tất chấm điểm phát âm!');
+      } catch (err) {
+        showApiError(`Không thể chấm điểm: ${err.message}. Hãy chắc chắn FastAPI server đang chạy.`);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i><span>Chấm điểm phát âm</span>';
+        }
+      }
+    }
+
+    function renderAssessmentResult(res) {
+      const container = document.getElementById('assessmentResult');
+      if (!container) return;
+
+      const qg = res.quality_gate || { warnings: [], duration_sec: 0, active_speech_ratio: 0 };
+      const qgHtml = (qg.warnings && qg.warnings.length > 0)
+        ? `<div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm">
+             <p class="font-bold mb-1"><i class="fa-solid fa-triangle-exclamation mr-1.5 text-amber-600"></i>Cảnh báo chất lượng âm thanh:</p>
+             <ul class="list-disc pl-5 space-y-0.5">${qg.warnings.map(w => `<li>${escapeHtml(w)}</li>`).join('')}</ul>
+           </div>`
+        : `<div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2">
+             <span><i class="fa-solid fa-circle-check mr-1.5 text-emerald-600"></i><strong>Audio Quality Gate đạt chuẩn</strong> (${qg.duration_sec}s · Giọng nói chủ động ${(qg.active_speech_ratio * 100).toFixed(0)}%)</span>
+             ${res.speaking_rate_wpm ? `<span class="font-bold text-emerald-700 bg-white px-2.5 py-0.5 rounded-lg border border-emerald-200">${res.speaking_rate_wpm} WPM</span>` : ''}
+           </div>`;
+
+      const criteriaMeta = [
+        { key: 'accuracy', label: '1. Accuracy (Độ chính xác)', bar: 'bg-indigo-600', bg: 'bg-indigo-50/70 border-indigo-100' },
+        { key: 'fluency', label: '2. Fluency (Độ trôi chảy)', bar: 'bg-emerald-600', bg: 'bg-emerald-50/70 border-emerald-100' },
+        { key: 'completeness', label: '3. Completeness (Độ đầy đủ)', bar: 'bg-amber-500', bg: 'bg-amber-50/70 border-amber-100' },
+        { key: 'prosodic', label: '4. Prosody (Ngữ điệu)', bar: 'bg-violet-600', bg: 'bg-violet-50/70 border-violet-100' },
+      ];
+
+      const criteria = (res.assessment && res.assessment.criteria) || {};
+      const cardsHtml = criteriaMeta.map(m => {
+        const c = criteria[m.key] || { score: res.scores?.[m.key] ?? 0, level: '', explanation: '', reliable: true };
+        const pct = Math.min(100, Math.max(0, (Number(c.score) / 10) * 100));
+        return `
+          <div class="p-4 rounded-2xl border ${m.bg} flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-700">${m.label}</span>
+              ${c.reliable === false ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">Tham khảo</span>' : ''}
+            </div>
+            <div class="flex items-baseline justify-between">
+              <span class="text-2xl font-extrabold text-slate-900">${Number(c.score).toFixed(2)}<span class="text-xs font-semibold text-slate-400"> / 10</span></span>
+              <span class="text-xs font-bold text-indigo-700">${escapeHtml(c.level || '')}</span>
+            </div>
+            <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-slate-200/70">
+              <div class="h-full ${m.bar} rounded-full transition-all duration-500" style="width: ${pct.toFixed(1)}%"></div>
+            </div>
+            <p class="text-[11px] text-slate-600 leading-relaxed">${escapeHtml(c.explanation || '')}</p>
+          </div>
+        `;
+      }).join('');
+
+      const ov = (res.assessment && res.assessment.overall_summary) || { derived_score: 0, level: '', note: '' };
+      const transcriptHtml = `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs sm:text-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-extrabold text-slate-900">
+              Tổng quan: <span class="text-indigo-600">${Number(ov.derived_score).toFixed(2)} / 10</span> (${escapeHtml(ov.level)})
+            </span>
+            <span class="text-[11px] font-semibold text-slate-500">Model: ${escapeHtml(res.model_run || '')}</span>
+          </div>
+          <p class="text-xs text-slate-600 italic">${escapeHtml(ov.note || '')}</p>
+          ${res.reference_text ? `<p class="text-xs text-slate-700"><strong>Mẫu tham chiếu:</strong> ${escapeHtml(res.reference_text)}</p>` : ''}
+          ${res.asr_transcript !== null && res.asr_transcript !== undefined
+            ? `<p class="text-xs text-slate-700"><strong>AI nghe được (ASR):</strong> <span class="font-mono bg-white px-2 py-0.5 rounded border border-slate-200">${escapeHtml(res.asr_transcript || '(trống)')}</span></p>`
+            : ''}
+        </div>
+      `;
+
+      let wordsHtml = '';
+      const words = res.alignment && res.alignment.word_alignments;
+      if (res.has_reference_text && Array.isArray(words) && words.length > 0) {
+        const palette = {
+          good: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+          unclear: 'bg-amber-100 text-amber-800 border-amber-200',
+          missing_or_weak: 'bg-rose-100 text-rose-800 border-rose-200',
+        };
+        wordsHtml = `
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+              <i class="fa-solid fa-spell-check text-indigo-500 mr-1"></i> Chi tiết từng từ (CTC Alignment)
+            </h4>
+            <div class="flex flex-wrap gap-2">
+              ${words.map(w => {
+                const cls = palette[w.status] || 'bg-slate-100 text-slate-800 border-slate-200';
+                const pct = Math.round((w.mean_prob || 0) * 100);
+                return `<span class="px-2.5 py-1.5 rounded-xl border text-xs font-bold ${cls}">
+                  ${escapeHtml(w.word)} <span class="font-normal opacity-80">(${pct}% · ${Number(w.start_sec).toFixed(2)}-${Number(w.end_sec).toFixed(2)}s)</span>
+                </span>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        ${qgHtml}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          ${cardsHtml}
+        </div>
+        ${transcriptHtml}
+        ${wordsHtml}
+      `;
+      container.classList.remove('hidden');
+    }
+
+    function renderSessionHistory() {
+      const panel = document.getElementById('sessionHistoryPanel');
+      const avgBox = document.getElementById('sessionAvgSummary');
+      const listBox = document.getElementById('sessionHistoryList');
+      if (!panel || !avgBox || !listBox) return;
+
+      if (sessionHistory.length === 0) {
+        panel.classList.add('hidden');
+        return;
+      }
+
+      panel.classList.remove('hidden');
+      const n = sessionHistory.length;
+      const avg = (k) => (sessionHistory.reduce((s, r) => s + (r.scores?.[k] || 0), 0) / n).toFixed(2);
+      avgBox.innerHTML = `
+        <strong>Trung bình phiên (${n} lượt):</strong>
+        Accuracy <span class="font-bold text-indigo-700">${avg('accuracy')}</span> ·
+        Fluency <span class="font-bold text-emerald-700">${avg('fluency')}</span> ·
+        Completeness <span class="font-bold text-amber-700">${avg('completeness')}</span> ·
+        Prosody <span class="font-bold text-violet-700">${avg('prosodic')}</span>
+      `;
+
+      listBox.innerHTML = sessionHistory.slice(0, 8).map((r, i) => `
+        <div class="p-3 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-semibold text-slate-700 truncate max-w-[260px]">#${n - i} · ${escapeHtml(r.file_name || 'audio.wav')}</span>
+          <span class="text-slate-600">
+            Acc: <strong>${r.scores.accuracy.toFixed(1)}</strong> ·
+            Flu: <strong>${r.scores.fluency.toFixed(1)}</strong> ·
+            Comp: <strong>${r.scores.completeness.toFixed(1)}</strong> ·
+            Pro: <strong>${r.scores.prosodic.toFixed(1)}</strong>
+          </span>
+        </div>
+      `).join('');
+    }
+
+    function clearSessionHistory() {
+      sessionHistory.length = 0;
+      renderSessionHistory();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      checkApiHealth();
+      updateAssessmentModeBadge();
+    });
+  </script>
+</body>
+</html>
