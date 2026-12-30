@@ -15,13 +15,15 @@ Toàn bộ mã nguồn, trọng số SOTA Phase 4 (`stage2_w2v2_tstcc_rnc_v2`, c
 
 ---
 
-## Bước 2: Deploy AI Backend lên Hugging Face Spaces (Miễn phí 16 GB RAM, Docker)
+## Bước 2: Deploy AI Backend lên Hugging Face Spaces (100% Miễn phí — SDK Gradio + CPU 16 GB RAM)
+
+*(Lưu ý: SDK Docker trên Hugging Face yêu cầu gói PRO trả phí, còn **SDK Gradio + CPU basic (16 GB RAM)** là **MIỄN PHÍ HOÀN TOÀN ($0, không cần thẻ)** và vẫn chạy đầy đủ FastAPI `/api/health`, `/api/predict` thông qua `app.py`!)*
 
 1. Tạo Space mới tại https://huggingface.co/new-space:
    - **Space name:** ví dụ `pronun-ai-api`
-   - **SDK:** chọn **Docker** (chọn template **Blank**)
-   - **Hardware:** **CPU basic — 2 vCPU, 16 GB RAM (Free)**
-   - **Visibility:** Public (để Vercel gọi thẳng HTTPS, vẫn bảo vệ chặt bằng `X-API-Key` bí mật!)
+   - **SDK:** chọn **Gradio** (chọn **Blank**)
+   - **Space hardware:** **CPU basic — 2 vCPU, 16 GB RAM (Free)**
+   - **Visibility:** Public (để Vercel gọi HTTPS, vẫn bảo vệ chặt bằng `X-API-Key` bí mật)
 2. Vào **Settings → Variables and secrets** của Space vừa tạo, thêm:
    - **Secret `AI_API_SECRET`**: nhập đúng chuỗi bí mật trong file `.env` của bạn.
    - **Variable `REQUIRE_AUTH`**: `1`
@@ -31,7 +33,7 @@ Toàn bộ mã nguồn, trọng số SOTA Phase 4 (`stage2_w2v2_tstcc_rnc_v2`, c
    hf auth login
    .venv\Scripts\python.exe scripts\deploy_hf_space.py --space-id <TEN-HF-CUA-BAN>/pronun-ai-api
    ```
-4. Chờ Space build xong (~4–6 phút lần đầu để tải Wav2Vec 2.0), sau đó kiểm tra URL API của bạn:
+4. Chờ Space build xong (~3–5 phút lần đầu), sau đó kiểm tra URL API của bạn:
    ```text
    https://<TEN-HF-CUA-BAN>-pronun-ai-api.hf.space/api/health
    ```

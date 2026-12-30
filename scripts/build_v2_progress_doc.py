@@ -506,11 +506,10 @@ def assert_speaker_disjoint(splits: dict[str, Sequence[str]]) -> None:
     _add_idea_box(
         doc,
         "Đóng gói gọn nhẹ 8.50 MB cho Hugging Face Spaces Docker & Tách biệt tuyệt đối Secret khỏi Git",
-        "Thay vì đẩy hàng trăm MB dữ liệu huấn luyện lên máy chủ deploy, ta chỉ mở ngoại lệ `.gitignore` cho duy nhất 2 file trọng số production "
-        "(`stage2_w2v2_tstcc_rnc_v2/ckp_best.pt` = 4.90 MB, `stage1_supervised_bigru_cccmse/ckp_best.pt` = 3.08 MB) và `data/metadata/*.json` (40 KB). "
-        "File `deployment/Dockerfile.hf` sử dụng PyTorch CPU gọn nhẹ, chạy bằng user non-root `uid=1000` trên cổng `7860` chuẩn Hugging Face Spaces "
-        "(miễn phí 16 GB RAM) và tải sẵn trọng số `WAV2VEC2_ASR_BASE_960H` ngay trong lúc build image để tránh độ trễ lần gọi đầu tiên. "
-        "Cả `deployment/api/app.py`, `deployment/Dockerfile*` và giao diện `web/` đều đã chuyển mặc định sang bản SOTA Phase 4 (`stage2_w2v2_tstcc_rnc_v2`).",
+        "Thay vì dùng Docker SDK mất phí PRO trên Hugging Face Spaces, hệ thống triển khai trên **Gradio SDK + CPU basic (16 GB RAM, 100% miễn phí $0)** "
+        "với file `deployment/hf_space/app.py` gắn trực tiếp FastAPI (`gr.mount_gradio_app(fastapi_app, demo, path='/gradio')`) chạy trên cổng `7860`, "
+        "đóng gói duy nhất 2 trọng số production (`4.90 MB` + `3.08 MB`) và `data/metadata/*.json` (`40 KB`) — tổng dung lượng upload chỉ ~8.4 MB. "
+        "Cả `deployment/api/app.py`, `deployment/hf_space/app.py` và giao diện `web/` đều đã chuyển mặc định sang bản SOTA Phase 4 (`stage2_w2v2_tstcc_rnc_v2`).",
     )
     _add_code_box(
         doc,

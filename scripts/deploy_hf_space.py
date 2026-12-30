@@ -1,4 +1,4 @@
-"""Stage and deploy the clean AI Backend Docker bundle to Hugging Face Spaces.
+"""Stage and deploy the clean AI Backend bundle to a 100% Free Hugging Face Space (Gradio SDK).
 
 Usage:
     python scripts/deploy_hf_space.py --space-id <hf-username>/<space-name>
@@ -16,7 +16,6 @@ from pathlib import Path
 
 INCLUDE_FILES = [
     "pyproject.toml",
-    "requirements.txt",
     "source.html",
     "experiments/checkpoints/stage2_w2v2_tstcc_rnc_v2/ckp_best.pt",
     "experiments/checkpoints/stage2_w2v2_tstcc_rnc_v2/run_config.json",
@@ -27,19 +26,21 @@ INCLUDE_FILES = [
 INCLUDE_DIRS = [
     "src",
     "configs",
-    "scripts",
     "deployment",
     "data/metadata",
 ]
 
 
 def stage_hf_bundle(project_root: Path, staging_dir: Path) -> None:
-    """Copy only production AI backend files into a clean HF Space folder."""
+    """Copy only production AI backend files into a clean Free Gradio SDK HF Space folder."""
     staging_dir.mkdir(parents=True, exist_ok=True)
 
-    # Space root Dockerfile & README.md
-    shutil.copy2(project_root / "deployment" / "Dockerfile.hf", staging_dir / "Dockerfile")
-    shutil.copy2(project_root / "deployment" / "hf_space" / "README.md", staging_dir / "README.md")
+    # Space root files for Free Gradio SDK (runs `python app.py` on port 7860)
+    hf_dir = project_root / "deployment" / "hf_space"
+    shutil.copy2(hf_dir / "README.md", staging_dir / "README.md")
+    shutil.copy2(hf_dir / "app.py", staging_dir / "app.py")
+    shutil.copy2(hf_dir / "requirements.txt", staging_dir / "requirements.txt")
+    shutil.copy2(hf_dir / "packages.txt", staging_dir / "packages.txt")
 
     for rel in INCLUDE_FILES:
         src = project_root / rel
@@ -61,7 +62,7 @@ def stage_hf_bundle(project_root: Path, staging_dir: Path) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Upload AI Backend Docker bundle to Hugging Face Spaces.")
+    parser = argparse.ArgumentParser(description="Upload Free Gradio+FastAPI bundle to Hugging Face Spaces.")
     parser.add_argument("--space-id", required=True, help="Target HF Space repo ID, e.g. username/pronun-ai-api")
     parser.add_argument("--dry-run", action="store_true", help="Stage bundle and print file count without uploading.")
     args = parser.parse_args()
@@ -72,7 +73,7 @@ def main() -> None:
         stage_hf_bundle(project_root, stage_dir)
         files = [p for p in stage_dir.rglob("*") if p.is_file()]
         total_mb = sum(p.stat().st_size for p in files) / (1024 * 1024)
-        print(f"Staged {len(files)} files ({total_mb:.2f} MB) for Hugging Face Space '{args.space_id}'.")
+        print(f"Staged {len(files)} files ({total_mb:.2f} MB) for Free Gradio HF Space '{args.space_id}'.")
 
         if args.dry_run:
             print("Dry run complete (no upload performed).")
