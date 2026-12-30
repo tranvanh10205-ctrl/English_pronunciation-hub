@@ -2,7 +2,7 @@
 title: PronunAI v2.0 — English Pronunciation Assessment API
 emoji: 🎙️
 colorFrom: indigo
-colorTo: teal
+colorTo: blue
 sdk: gradio
 sdk_version: 5.25.0
 python_version: "3.11"
