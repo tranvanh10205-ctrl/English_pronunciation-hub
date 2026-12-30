@@ -28,9 +28,18 @@ os.environ.setdefault("HF_HOME", "/tmp/hf_cache")
 import gradio as gr
 import uvicorn
 
+try:
+    import spaces  # Pre-installed on Hugging Face ZeroGPU Spaces
+
+    gpu_decorator = spaces.GPU
+except ImportError:
+    def gpu_decorator(fn):  # type: ignore[misc]
+        return fn
+
 from deployment.api.app import app as fastapi_app, get_predictor
 
 
+@gpu_decorator
 def _quick_test(audio_path: str | None, reference_text: str) -> dict:
     if not audio_path:
         return {"error": "Please upload or record a short English audio clip."}
